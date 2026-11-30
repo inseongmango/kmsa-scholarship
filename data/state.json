@@ -19,7 +19,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "special": false
   },
   "948c1b16bf91ae85": {
@@ -40,7 +40,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "special": false
   },
   "149d22ed6a44b3f2": {
@@ -61,7 +61,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "special": false
   },
   "61c9e63a57838521": {
@@ -82,7 +82,7 @@
    "region": true,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "special": true
   },
   "5060706a1755a93e": {
@@ -103,28 +103,7 @@
    "region": true,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30",
-   "special": true
-  },
-  "aff27179e6ac4868": {
-   "id": "aff27179e6ac4868",
-   "title": "다자녀가정 대학등록금",
-   "url": "http://www.goseong.go.kr/index.goseong",
-   "source": "한국장학재단 학자금지원정보",
-   "source_type": "kosaf_api",
-   "posted": "2026-03-18",
-   "first_seen": "2026-11-24",
-   "org": "경상남도 고성군청",
-   "apply_start": "2026-03-18",
-   "apply_end": "2026-11-30",
-   "target": "전공 무관 / 보호자가 신청일 전 6개월 이상 고성군 관내에 주민등록을 두고 계속 거주 / 24세 이하 둘째아 이상 자녀 · 단 둘째아의 경우 25년 입학생 이…",
-   "amount": "대학등록금 100만원 한도 내 지원",
-   "med": false,
-   "scope": "open",
-   "region": true,
-   "detail_done": true,
-   "llm_done": false,
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "special": true
   },
   "f08743b591acf33d": {
@@ -145,7 +124,7 @@
    "region": true,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "special": true
   },
   "dc95401de9d2cc7b": {
@@ -166,28 +145,7 @@
    "region": true,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30",
-   "special": false
-  },
-  "189de13498626439": {
-   "id": "189de13498626439",
-   "title": "전입장학금",
-   "url": "https://scholarship.eumseong.go.kr/www/index.do",
-   "source": "한국장학재단 학자금지원정보",
-   "source_type": "kosaf_api",
-   "posted": "2026-05-01",
-   "first_seen": "2026-11-24",
-   "org": "(재)음성군장학회",
-   "apply_start": "2026-05-01",
-   "apply_end": "2026-11-30",
-   "target": "전공 무관 / 20251101 이후 다른 지역에서 음성군으로 전입한 관내 대학교 재학생 / 다른 시군구에서 직전 1년 이상 주민등록을 두고 있다가 2025110…",
-   "amount": "20만원",
-   "med": false,
-   "scope": "open",
-   "region": true,
-   "detail_done": true,
-   "llm_done": false,
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "special": false
   },
   "45055c1075f6596b": {
@@ -208,7 +166,7 @@
    "region": true,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "special": false
   },
   "8e7153271fa6b915": {
@@ -229,7 +187,7 @@
    "region": true,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "special": false
   },
   "473169f21ea90157": {
@@ -250,7 +208,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "special": true
   },
   "02c12125f3831d59": {
@@ -271,50 +229,8 @@
    "region": true,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "special": false
-  },
-  "b3a06d20b6a2319a": {
-   "id": "b3a06d20b6a2319a",
-   "title": "석성장학생",
-   "url": "http://www.seoksung.co.kr",
-   "source": "한국장학재단 학자금지원정보",
-   "source_type": "kosaf_api",
-   "posted": "2026-02-01",
-   "first_seen": "2026-11-24",
-   "org": "재단법인 석성장학회",
-   "apply_start": "2026-02-01",
-   "apply_end": "2026-11-30",
-   "target": "전공 무관 / 모범적인 선행공적이 있는 학생",
-   "amount": "100만원",
-   "med": false,
-   "scope": "open",
-   "region": false,
-   "detail_done": true,
-   "llm_done": false,
-   "last_seen": "2026-11-30",
-   "special": false
-  },
-  "f0a3941685756117": {
-   "id": "f0a3941685756117",
-   "title": "특별장학생",
-   "url": "http://www.seoksung.co.kr",
-   "source": "한국장학재단 학자금지원정보",
-   "source_type": "kosaf_api",
-   "posted": "2026-02-01",
-   "first_seen": "2026-11-24",
-   "org": "재단법인 석성장학회",
-   "apply_start": "2026-02-01",
-   "apply_end": "2026-11-30",
-   "target": "전공 무관 / 국가와 국민을 위해 헌신하다가 순직한 자의 유자녀학생·탈북자 및 다문화 가정학생 및 특별…",
-   "amount": "100만원",
-   "med": false,
-   "scope": "open",
-   "region": false,
-   "detail_done": true,
-   "llm_done": false,
-   "last_seen": "2026-11-30",
-   "special": true
   },
   "8147f16fa5e3e461": {
    "id": "8147f16fa5e3e461",
@@ -334,29 +250,8 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30",
+   "last_seen": "2026-12-01",
    "special": false
-  },
-  "a8d0599d7603e1b5": {
-   "id": "a8d0599d7603e1b5",
-   "title": "다자녀가구 등록금 지원",
-   "url": "https://www.jecheon.go.kr/",
-   "source": "한국장학재단 학자금지원정보",
-   "source_type": "kosaf_api",
-   "posted": "2026-11-02",
-   "first_seen": "2026-11-24",
-   "org": "제천시청",
-   "apply_start": "2026-11-02",
-   "apply_end": "2026-11-30",
-   "target": "전공 무관 / 보호자와 지원대상자인 대학생 자녀가 신청일 현재 관내에 3년 이상 계속… / 둘 이상의 자녀를 양육하는 다자녀 가정의 자녀인 재학생",
-   "amount": "2026 2학기 등록금 최대 100만원 이내 지원",
-   "med": false,
-   "scope": "open",
-   "region": true,
-   "detail_done": true,
-   "llm_done": false,
-   "last_seen": "2026-11-30",
-   "special": true
   },
   "c5028142794b6e2e": {
    "id": "c5028142794b6e2e",
@@ -376,7 +271,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30"
+   "last_seen": "2026-12-01"
   },
   "b675ec78a610c2c3": {
    "id": "b675ec78a610c2c3",
@@ -396,7 +291,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30"
+   "last_seen": "2026-12-01"
   },
   "6d51353e1bbe6ba1": {
    "id": "6d51353e1bbe6ba1",
@@ -416,7 +311,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30"
+   "last_seen": "2026-12-01"
   },
   "8fa2e5bc523ee12d": {
    "id": "8fa2e5bc523ee12d",
@@ -436,7 +331,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30"
+   "last_seen": "2026-12-01"
   },
   "010be02000fab64e": {
    "id": "010be02000fab64e",
@@ -456,7 +351,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30"
+   "last_seen": "2026-12-01"
   },
   "314d37a5dce5a8f1": {
    "id": "314d37a5dce5a8f1",
@@ -477,89 +372,89 @@
    "special": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-11-30"
+   "last_seen": "2026-12-01"
   }
  },
  "sources": {
   "한국장학재단 학자금지원정보": {
    "type": "kosaf_api",
-   "last_run": "2026-11-30 12:30",
+   "last_run": "2026-12-01 05:15",
    "status": "정상",
    "error": "",
-   "count": 17,
-   "read": 17,
-   "last_ok": "2026-11-30 12:30"
+   "count": 12,
+   "read": 12,
+   "last_ok": "2026-12-01 05:15"
   },
   "(재)보건장학회": {
    "type": "html_list",
-   "last_run": "2026-11-30 12:30",
+   "last_run": "2026-12-01 05:15",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 5,
-   "last_ok": "2026-11-30 12:30"
+   "last_ok": "2026-12-01 05:15"
   },
   "아산사회복지재단": {
    "type": "html_list",
-   "last_run": "2026-11-30 12:30",
+   "last_run": "2026-12-01 05:15",
    "status": "정상",
    "error": "",
    "count": 4,
    "read": 10,
-   "last_ok": "2026-11-30 12:30"
+   "last_ok": "2026-12-01 05:15"
   },
   "공공보건의료교육훈련센터(공중보건장학)": {
    "type": "html_list",
-   "last_run": "2026-11-30 12:30",
+   "last_run": "2026-12-01 05:15",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 16,
-   "last_ok": "2026-11-30 12:30"
+   "last_ok": "2026-12-01 05:15"
   },
   "관정이종환교육재단": {
    "type": "html_list",
-   "last_run": "2026-11-30 12:30",
+   "last_run": "2026-12-01 05:15",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 15,
-   "last_ok": "2026-11-30 12:30"
+   "last_ok": "2026-12-01 05:15"
   },
   "종근당고촌재단": {
    "type": "html_list",
-   "last_run": "2026-11-30 12:30",
-   "status": "확인 필요",
-   "error": "게시글을 하나도 읽지 못함. 사이트 구조가 바뀌었거나 자바스크립트로만 열리는 게시판일 수 있음",
+   "last_run": "2026-12-01 05:15",
+   "status": "새 공고 없음",
+   "error": "",
    "count": 0,
    "read": 8,
-   "last_ok": "2026-11-30 01:16"
+   "last_ok": "2026-12-01 05:15"
   },
   "우양재단": {
    "type": "html_list",
-   "last_run": "2026-11-30 12:30",
+   "last_run": "2026-12-01 05:15",
    "status": "정상",
    "error": "",
    "count": 2,
    "read": 18,
-   "last_ok": "2026-11-30 12:30"
+   "last_ok": "2026-12-01 05:15"
   },
   "DB김준기문화재단": {
    "type": "html_list",
-   "last_run": "2026-11-30 12:30",
+   "last_run": "2026-12-01 05:15",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 4,
-   "last_ok": "2026-11-30 12:30"
+   "last_ok": "2026-12-01 05:15"
   },
   "네이버 뉴스 검색": {
    "type": "naver_news",
-   "last_run": "2026-11-30 12:30",
+   "last_run": "2026-12-01 05:15",
    "status": "실패",
    "error": "NAVER_CLIENT_ID / NAVER_CLIENT_SECRET이 없어 건너뜀",
    "count": 0
   }
  },
- "generated": "2026-11-30 12:30"
+ "generated": "2026-12-01 05:15"
 }
