@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import csv
+import html
 import json
 import re
 from pathlib import Path
@@ -29,29 +30,48 @@ def grouped(state: dict) -> list[dict]:
             g = groups[k] = dict(it, others=[])
         else:
             g["others"].append({"source": it["source"], "url": it["url"]})
-            for f in ("org", "apply_start", "apply_end", "target", "amount"):
+            for f in ("org", "apply_start", "apply_end", "target", "amount", "event_start", "event_end"):
                 if not g.get(f) and it.get(f):
                     g[f] = it[f]
             g["med"] = g.get("med") or it.get("med")
+            g["tags"] = sorted(set(g.get("tags") or []) | set(it.get("tags") or []))
             g["first_seen"] = min(g["first_seen"], it["first_seen"])
     return sorted(groups.values(), key=lambda x: (x.get("apply_end") or "9999", x["first_seen"]))
 
 
-def write_csv(state: dict, path: Path) -> None:
-    cols = ["구분", "지역제한", "제목", "주관기관", "신청시작", "마감", "지원대상", "지원금액", "출처", "원문", "처음발견", "게시일"]
+def write_csv(state: dict, path: Path, kind: str = "scholarship") -> None:
+    rows = grouped(state)
     with path.open("w", newline="", encoding="utf-8-sig") as fp:
         w = csv.writer(fp)
-        w.writerow(cols)
-        for it in grouped(state):
-            w.writerow(["의대 관련" if it.get("med") else "전공 무관", "O" if it.get("region") else "", it["title"], it.get("org", ""), it.get("apply_start", ""),
-                        it.get("apply_end", ""), it.get("target", ""), it.get("amount", ""), it["source"], it["url"],
-                        it["first_seen"], it.get("posted", "")])
+        if kind == "scholarship":
+            w.writerow(["구분", "지역제한", "제목", "주관기관", "신청시작", "마감", "지원대상", "지원금액", "출처", "원문", "처음발견", "게시일"])
+            for it in rows:
+                w.writerow(["의대 관련" if it.get("med") else "전공 무관", "O" if it.get("region") else "", it["title"], it.get("org", ""),
+                            it.get("apply_start", ""), it.get("apply_end", ""), it.get("target", ""), it.get("amount", ""),
+                            it["source"], it["url"], it["first_seen"], it.get("posted", "")])
+        elif kind == "academic":
+            w.writerow(["분류", "제목", "주최", "행사 시작", "행사 끝", "신청 마감", "대상", "출처", "원문", "처음발견", "게시일"])
+            for it in rows:
+                w.writerow([", ".join(it.get("tags") or []), it["title"], it.get("org", ""), it.get("event_start", ""), it.get("event_end", ""),
+                            it.get("apply_end", ""), it.get("target", ""), it["source"], it["url"], it["first_seen"], it.get("posted", "")])
+        else:
+            w.writerow(["분류", "제목", "출처", "원문", "게시일", "처음발견"])
+            for it in rows:
+                w.writerow([", ".join(it.get("tags") or []), it["title"], it["source"], it["url"], it.get("posted", ""), it["first_seen"]])
 
 
-def write_html(state: dict, path: Path) -> None:
-    data = {"generated": state.get("generated", ""), "items": grouped(state), "sources": state.get("sources", {})}
+def write_html(state: dict, path: Path, meta: dict | None = None) -> None:
+    meta = meta or {"key": "scholarship", "title": "장학금 안내", "description": "대학과 상관없이 의대생이 지원할 수 있는 장학금",
+                    "nav": [("scholarship", "장학금 안내", "index.html")]}
+    data = {"generated": state.get("generated", ""), "items": grouped(state), "sources": state.get("sources", {}),
+            "board": {"key": meta["key"], "title": meta["title"], "description": meta["description"]}}
     blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
-    path.write_text(TEMPLATE.replace("__DATA__", blob), encoding="utf-8")
+    nav = "".join(
+        f'<a href="{href}" class="{"on" if key == meta["key"] else ""}">{html.escape(title)}</a>' for key, title, href in meta.get("nav", [])
+    )
+    page = (TEMPLATE.replace("__DATA__", blob).replace("__NAV__", nav)
+            .replace("__TITLE__", html.escape(meta["title"])).replace("__DESC__", html.escape(meta["description"])))
+    path.write_text(page, encoding="utf-8")
 
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -60,7 +80,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<title>장학 공고 모아보기 · 의대협 관리자용</title>
+<title>__TITLE__ 모아보기 · 의대협 관리자용</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@300;400;600&display=swap" rel="stylesheet">
@@ -81,6 +101,11 @@ body{margin:0;background:var(--canvas);color:var(--ink);font:400 14px/1.43 var(-
 .shell{background:var(--inverse);color:#fff;height:48px;display:flex;align-items:center;padding:0 24px;font-size:14px}
 .shell b{font-weight:600}
 .shell span{color:var(--inverse-ink-muted);margin-left:12px;padding-left:12px;border-left:1px solid #393939}
+.tabs{display:flex;gap:0;border-bottom:1px solid var(--hairline);padding:0 24px;background:var(--canvas);overflow-x:auto}
+.tabs a{display:inline-block;padding:14px 16px 12px;color:var(--ink-muted);text-decoration:none;border-bottom:2px solid transparent;white-space:nowrap;font-size:14px}
+.tabs a:hover{color:var(--ink);background:var(--surface-1)}
+.tabs a.on{color:var(--ink);font-weight:600;border-bottom-color:var(--primary)}
+.chip[hidden],select[hidden]{display:none}
 header{padding:40px 24px 32px;border-bottom:1px solid var(--hairline)}
 .eyebrow{font-size:14px;color:var(--primary);margin-bottom:8px}
 h1{font-size:42px;font-weight:300;line-height:1.2;margin:0 0 12px;letter-spacing:0}
@@ -140,6 +165,7 @@ details[open] summary{border-bottom:1px solid var(--hairline)}
 .toast.show{opacity:1}
 @media (max-width:760px){
   .shell{padding:0 16px}
+  .tabs{padding:0 8px}
   .shell span{display:none}
   header,.controls,main{padding-left:16px;padding-right:16px}
   header{padding-top:28px;padding-bottom:24px}
@@ -166,24 +192,26 @@ details[open] summary{border-bottom:1px solid var(--hairline)}
 </head>
 <body>
 <div class="shell"><b>KMSA</b><span>대한의과대학·의학전문대학원학생협회 관리자</span></div>
+<nav class="tabs">__NAV__</nav>
 <header><div class="wrap">
-  <div class="eyebrow">장학금 게시판 등록용</div>
-  <h1>장학 공고 모아보기</h1>
-  <div class="meta">대학과 상관없이 의대생이 지원할 수 있는 장학금 · 마지막 수집 <span id="gen"></span> · 게시 전 원문과 대조해 주세요</div>
+  <div class="eyebrow">__TITLE__ 게시판 등록용</div>
+  <h1>__TITLE__ 모아보기</h1>
+  <div class="meta">__DESC__ · 마지막 수집 <span id="gen"></span> · 게시 전 원문과 대조해 주세요</div>
   <div class="stats" id="stats"></div>
 </div></header>
 <div class="controls"><div class="wrap">
-  <input type="search" id="q" placeholder="장학금명, 기관, 대상 검색">
-  <label class="chip"><input type="checkbox" id="fMed"> 의대 관련만</label>
-  <label class="chip"><input type="checkbox" id="fOpen" checked> 마감 지난 공고 숨기기</label>
-  <label class="chip"><input type="checkbox" id="fNew"> 새 공고만</label>
+  <input type="search" id="q" placeholder="제목, 기관, 대상 검색">
+  <label class="chip" data-kinds="scholarship"><input type="checkbox" id="fMed"> 의대 관련만</label>
+  <label class="chip"><input type="checkbox" id="fOpen" checked> <span id="fOpenLabel">마감 지난 공고 숨기기</span></label>
+  <label class="chip"><input type="checkbox" id="fNew"> 새 글만</label>
   <label class="chip"><input type="checkbox" id="fDone"> 게시 완료 숨기기</label>
-  <label class="chip"><input type="checkbox" id="fRegion"> 지역 제한 포함</label>
+  <label class="chip" data-kinds="scholarship"><input type="checkbox" id="fRegion"> 지역 제한 포함</label>
+  <select id="fTag" data-kinds="academic career"><option value="">전체 분류</option></select>
   <select id="fSrc"><option value="">전체 출처</option></select>
-  <select id="sort"><option value="end">마감 임박순</option><option value="new">최근 발견순</option></select>
+  <select id="sort"></select>
 </div></div>
 <main><div class="wrap">
-  <table id="list"><thead><tr><th style="width:150px">상태</th><th>장학금</th><th style="width:170px">신청기간</th><th style="width:170px">출처</th><th style="width:96px"></th></tr></thead>
+  <table id="list"><thead><tr><th style="width:150px">상태</th><th id="hTitle">제목</th><th style="width:170px" id="hDate">날짜</th><th style="width:170px">출처</th><th style="width:96px"></th></tr></thead>
   <tbody id="rows"></tbody></table>
   <details><summary>수집 현황</summary><table class="health"><thead><tr><th>출처</th><th>상태</th><th>건수</th><th>마지막 성공</th><th>메모</th></tr></thead><tbody id="health"></tbody></table></details>
 </div></main>
@@ -191,90 +219,163 @@ details[open] summary{border-bottom:1px solid var(--hairline)}
 <script id="data" type="application/json">__DATA__</script>
 <script>
 const DATA = JSON.parse(document.getElementById('data').textContent);
+const KIND = DATA.board.key;
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const kstToday = () => { const d = new Date(Date.now() + 9*3600e3); return new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate())); };
 const TODAY = kstToday();
 const toDate = s => s ? new Date(s + 'T00:00:00Z') : null;
 const daysTo = s => { const d = toDate(s); return d ? Math.round((d - TODAY) / 864e5) : null; };
+const ageOf = s => { const d = toDate(s); return d ? (TODAY - d) / 864e5 : 0; };
 const fmt = s => s ? s.slice(2).replace(/-/g, '.') : '';
+const range = (a, b) => a && b && a !== b ? fmt(a) + ' ~ ' + fmt(b) : fmt(a || b);
+const DONE_KEY = 'kmsa-done' + (KIND === 'scholarship' ? '' : '-' + KIND);
 let done = {};
-try { done = JSON.parse(localStorage.getItem('kmsa-done') || '{}'); } catch (e) {}
-const saveDone = () => { try { localStorage.setItem('kmsa-done', JSON.stringify(done)); } catch (e) {} };
+try { done = JSON.parse(localStorage.getItem(DONE_KEY) || '{}'); } catch (e) {}
+const saveDone = () => { try { localStorage.setItem(DONE_KEY, JSON.stringify(done)); } catch (e) {} };
 
-// 마감일을 모르는 공고는 게시(또는 발견) 후 30일이 지나면 마감됐을 가능성이 높다고 본다
-const STALE_DAYS = 30;
-const isStale = it => !it.apply_end && (TODAY - toDate(it.posted || it.first_seen)) / 864e5 > STALE_DAYS;
-const isClosed = it => { const n = daysTo(it.apply_end); return (n !== null && n < 0) || isStale(it); };
+// 마감일을 모르는 글은 게시(또는 발견) 후 일정 기간이 지나면 지난 것으로 본다
+const STALE_DAYS = {scholarship: 30, academic: 45, career: 60}[KIND];
+const postedOf = it => it.posted || it.first_seen;
+const isStale = it => ageOf(postedOf(it)) > STALE_DAYS;
+const eventEnd = it => it.event_end || it.event_start;
+
+function isClosed(it) {
+  if (KIND === 'career') return isStale(it);
+  if (KIND === 'academic') {
+    const e = daysTo(eventEnd(it));
+    if (e !== null) return e < 0;
+    const a = daysTo(it.apply_end);
+    if (a !== null) return a < 0;
+    return isStale(it);
+  }
+  const n = daysTo(it.apply_end);
+  return n !== null ? n < 0 : isStale(it);
+}
+const dBadge = (n, prefix) => n === 0 ? [prefix + '오늘', 'b-urgent'] : [prefix + 'D-' + n, n <= 3 ? 'b-urgent' : n <= 7 ? 'b-soon' : 'b-ok'];
 
 function status(it) {
+  if (KIND === 'career') return isStale(it) ? ['지난 글', 'b-closed'] : null;
+  if (KIND === 'academic') {
+    if (isClosed(it)) return [eventEnd(it) || it.apply_end ? '종료' : '종료 추정', 'b-closed'];
+    const a = daysTo(it.apply_end), e = daysTo(it.event_start || it.event_end);
+    if (a !== null && a >= 0) return dBadge(a, '신청 ');
+    if (e !== null) return dBadge(e, '행사 ');
+    return ['일정 확인 필요', 'b-unknown'];
+  }
   const n = daysTo(it.apply_end);
   if (n === null) return isStale(it) ? ['마감 추정(30일 경과)', 'b-closed'] : ['기간 확인 필요', 'b-unknown'];
   if (n < 0) return ['마감', 'b-closed'];
   if (n === 0) return ['오늘 마감', 'b-urgent'];
-  if (n <= 3) return ['D-' + n, 'b-urgent'];
-  if (n <= 7) return ['D-' + n, 'b-soon'];
-  return ['D-' + n, 'b-ok'];
+  return dBadge(n, '');
 }
-const isNew = it => (TODAY - toDate(it.first_seen)) / 864e5 <= 2;
+const isNew = it => ageOf(it.first_seen) <= 2;
+const keyDate = it => KIND === 'academic' ? ((daysTo(it.apply_end) ?? -1) >= 0 ? it.apply_end : (it.event_start || it.event_end || '9999')) : (it.apply_end || '9999');
+
+function dateCell(it) {
+  if (KIND === 'career') return esc(fmt(it.posted || it.first_seen));
+  if (KIND === 'academic') {
+    const parts = [];
+    if (it.event_start || it.event_end) parts.push('행사 ' + esc(range(it.event_start, it.event_end)));
+    if (it.apply_end) parts.push('<span class="sub">신청 ~' + esc(fmt(it.apply_end)) + '</span>');
+    return parts.join('<br>') || '<span class="sub">원문 확인</span>';
+  }
+  return it.apply_start || it.apply_end ? esc(fmt(it.apply_start)) + ' ~ ' + esc(fmt(it.apply_end)) : '<span class="sub">원문 확인</span>';
+}
+
+function badges(it) {
+  const st = status(it);
+  let h = (isNew(it) ? '<span class="badge b-new">NEW</span>' : '') + (st ? `<span class="badge ${st[1]}">${st[0]}</span>` : '');
+  if (KIND === 'scholarship') {
+    h += it.med ? '<span class="badge b-med">의대 관련</span>' : '<span class="badge b-open">전공 무관</span>';
+    if (it.region) h += '<span class="badge b-region">지역 제한</span>';
+    if (it.special) h += '<span class="badge b-region">특정 대상</span>';
+  } else {
+    h += (it.tags || []).map(t => `<span class="badge b-open">${esc(t)}</span>`).join('');
+  }
+  return h;
+}
 
 function postText(it) {
-  const lines = [(it.org ? '[' + it.org + '] ' : '') + it.title, ''];
-  if (it.apply_start || it.apply_end) lines.push('신청기간: ' + (it.apply_start || '') + ' ~ ' + (it.apply_end || ''));
-  if (it.target) lines.push('지원대상: ' + it.target);
-  if (it.amount) lines.push('지원금액: ' + it.amount);
-  lines.push('', '자세한 내용은 원문 공고를 확인해 주세요.', it.url);
+  const head = (it.org ? '[' + it.org + '] ' : '') + it.title;
+  const lines = [head, ''];
+  if (KIND === 'scholarship') {
+    if (it.apply_start || it.apply_end) lines.push('신청기간: ' + (it.apply_start || '') + ' ~ ' + (it.apply_end || ''));
+    if (it.target) lines.push('지원대상: ' + it.target);
+    if (it.amount) lines.push('지원금액: ' + it.amount);
+  } else if (KIND === 'academic') {
+    if (it.event_start || it.event_end) lines.push('일시: ' + [it.event_start, it.event_end].filter((v, i, a) => v && a.indexOf(v) === i).join(' ~ '));
+    if (it.apply_end) lines.push('신청 마감: ' + it.apply_end);
+    if (it.target) lines.push('대상: ' + it.target);
+  } else {
+    lines.push('출처: ' + it.source);
+  }
+  lines.push('', '자세한 내용은 원문을 확인해 주세요.', it.url);
   return lines.join('\n');
 }
 
 function renderStats(items) {
   const open = items.filter(it => !isClosed(it));
-  const soon = open.filter(it => { const n = daysTo(it.apply_end); return n !== null && n <= 7; });
-  $('stats').innerHTML = [
-    ['진행 중·확인 필요', open.length], ['7일 안에 마감', soon.length],
-    ['새로 발견', open.filter(isNew).length], ['의대 관련', open.filter(it => it.med).length]
-  ].map(([l, n], i) => `<div class="stat${i === 1 && n > 0 ? ' hl' : ''}"><b>${n}</b><span>${l}</span></div>`).join('');
+  const soonN = it => { const n = daysTo(KIND === 'academic' ? keyDate(it) : it.apply_end); return n !== null && n >= 0 && n <= 7; };
+  const cells = KIND === 'career'
+    ? [['최근 소식', open.length], ['새로 발견', open.filter(isNew).length],
+       ...(DATA.tagNames || []).slice(0, 2).map(t => [t, open.filter(it => (it.tags || []).includes(t)).length])]
+    : [[KIND === 'academic' ? '예정 행사·확인 필요' : '진행 중·확인 필요', open.length], [KIND === 'academic' ? '7일 안에 마감·개최' : '7일 안에 마감', open.filter(soonN).length],
+       ['새로 발견', open.filter(isNew).length],
+       KIND === 'academic' ? ['신청 받는 중', open.filter(it => (daysTo(it.apply_end) ?? -1) >= 0).length] : ['의대 관련', open.filter(it => it.med).length]];
+  $('stats').innerHTML = cells.map(([l, n], i) => `<div class="stat${i === 1 && n > 0 && KIND !== 'career' ? ' hl' : ''}"><b>${n}</b><span>${esc(l)}</span></div>`).join('');
 }
 
 function render() {
   const q = $('q').value.trim().toLowerCase();
-  const base = DATA.items.filter(it => $('fRegion').checked || !it.region);
+  const base = DATA.items.filter(it => KIND !== 'scholarship' || $('fRegion').checked || !it.region);
   renderStats(base);
   let list = base.filter(it => {
-    if ($('fMed').checked && !it.med) return false;
+    if (KIND === 'scholarship' && $('fMed').checked && !it.med) return false;
     if ($('fOpen').checked && isClosed(it)) return false;
     if ($('fNew').checked && !isNew(it)) return false;
     if ($('fDone').checked && done[it.id]) return false;
+    if ($('fTag').value && !(it.tags || []).includes($('fTag').value)) return false;
     if ($('fSrc').value && it.source !== $('fSrc').value && !(it.others||[]).some(o => o.source === $('fSrc').value)) return false;
-    if (q && ![it.title, it.org, it.target, it.amount, it.source].join(' ').toLowerCase().includes(q)) return false;
+    if (q && ![it.title, it.org, it.target, it.amount, it.source, (it.tags || []).join(' ')].join(' ').toLowerCase().includes(q)) return false;
     return true;
   });
-  if ($('sort').value === 'new') list = list.slice().sort((a, b) => (b.first_seen || '').localeCompare(a.first_seen || ''));
+  const s = $('sort').value;
+  list = list.slice().sort((a, b) => s === 'new' ? (b.first_seen || '').localeCompare(a.first_seen || '')
+    : s === 'posted' ? (postedOf(b) || '').localeCompare(postedOf(a) || '') : keyDate(a).localeCompare(keyDate(b)));
   $('rows').innerHTML = list.length ? list.map(it => {
-    const [st, cls] = status(it);
     const others = (it.others || []);
     return `<tr class="${done[it.id] ? 'done' : ''}">
-      <td data-l="상태">${isNew(it) ? '<span class="badge b-new">NEW</span>' : ''}<span class="badge ${cls}">${st}</span>${it.med ? '<span class="badge b-med">의대 관련</span>' : '<span class="badge b-open">전공 무관</span>'}${it.region ? '<span class="badge b-region">지역 제한</span>' : ''}${it.special ? '<span class="badge b-region">특정 대상</span>' : ''}</td>
+      <td data-l="상태">${badges(it)}</td>
       <td class="title"><a href="${esc(it.url)}" target="_blank" rel="noopener">${esc(it.title)}</a>
-        ${it.org ? `<div class="sub">${esc(it.org)}</div>` : ''}
+        ${it.org && KIND !== 'career' ? `<div class="sub">${esc(it.org)}</div>` : ''}
         ${it.target ? `<div class="sub">대상: ${esc(it.target)}</div>` : ''}
         ${it.amount ? `<div class="sub">금액: ${esc(it.amount)}</div>` : ''}</td>
-      <td class="period" data-l="기간">${it.apply_start || it.apply_end ? esc(fmt(it.apply_start)) + ' ~ ' + esc(fmt(it.apply_end)) : '<span class="sub">원문 확인</span>'}</td>
+      <td class="period" data-l="날짜">${dateCell(it)}</td>
       <td class="src" data-l="출처">${esc(it.source)}${others.length ? `<br>외 ${others.map(o => `<a href="${esc(o.url)}" target="_blank" rel="noopener">${esc(o.source)}</a>`).join(', ')}` : ''}<br>발견 ${esc(fmt(it.first_seen))}</td>
       <td><button class="copy" data-id="${esc(it.id)}">게시용 복사</button>
         <label class="done-box"><input type="checkbox" data-done="${esc(it.id)}" ${done[it.id] ? 'checked' : ''}> 게시 완료</label></td>
     </tr>`;
-  }).join('') : '<tr><td colspan="5" class="empty">조건에 맞는 공고가 없습니다</td></tr>';
+  }).join('') : '<tr><td colspan="5" class="empty">조건에 맞는 글이 없습니다</td></tr>';
 }
 
 function init() {
   $('gen').textContent = DATA.generated || '-';
+  document.querySelectorAll('[data-kinds]').forEach(el => { if (!el.dataset.kinds.split(' ').includes(KIND)) el.hidden = true; });
+  $('fOpenLabel').textContent = {scholarship: '마감 지난 공고 숨기기', academic: '지난 행사 숨기기', career: '60일 지난 글 숨기기'}[KIND];
+  $('hTitle').textContent = {scholarship: '장학금', academic: '행사', career: '소식'}[KIND];
+  $('hDate').textContent = {scholarship: '신청기간', academic: '일시', career: '게시일'}[KIND];
+  const sorts = KIND === 'career' ? [['posted', '최신순'], ['new', '최근 발견순']]
+    : [['end', KIND === 'academic' ? '날짜 가까운 순' : '마감 임박순'], ['new', '최근 발견순']];
+  $('sort').innerHTML = sorts.map(([v, l]) => `<option value="${v}">${l}</option>`).join('');
   const items = DATA.items;
+  DATA.tagNames = [...new Set(items.flatMap(it => it.tags || []))].sort();
+  $('fTag').innerHTML += DATA.tagNames.map(t => `<option>${esc(t)}</option>`).join('');
   const srcs = [...new Set(items.flatMap(it => [it.source, ...(it.others || []).map(o => o.source)]))].sort();
   $('fSrc').innerHTML += srcs.map(s => `<option>${esc(s)}</option>`).join('');
   $('health').innerHTML = Object.entries(DATA.sources).map(([n, h]) =>
-    `<tr><td>${esc(n)}</td><td class="${h.status === '정상' ? 'st-ok' : h.status === '새 공고 없음' ? 'st-none' : 'st-bad'}">${esc(h.status || '-')}</td><td>${h.count ?? '-'}${h.read != null ? ` <span class="sub">(글 ${h.read}개 확인)</span>` : ''}</td><td>${esc(h.last_ok || '-')}</td><td>${esc(h.error || '')}</td></tr>`).join('');
-  ['q', 'fMed', 'fOpen', 'fNew', 'fDone', 'fRegion', 'fSrc', 'sort'].forEach(id => $(id).addEventListener('input', render));
+    `<tr><td>${esc(n)}</td><td class="${h.status === '정상' ? 'st-ok' : h.status === '새 공고 없음' ? 'st-none' : 'st-bad'}">${esc(h.status === '새 공고 없음' && KIND !== 'scholarship' ? '새 글 없음' : (h.status || '-'))}</td><td>${h.count ?? '-'}${h.read != null ? ` <span class="sub">(글 ${h.read}개 확인)</span>` : ''}</td><td>${esc(h.last_ok || '-')}</td><td>${esc(h.error || '')}</td></tr>`).join('');
+  ['q', 'fMed', 'fOpen', 'fNew', 'fDone', 'fRegion', 'fTag', 'fSrc', 'sort'].forEach(id => $(id).addEventListener('input', render));
   $('rows').addEventListener('click', async e => {
     const b = e.target.closest('button.copy');
     if (!b) return;

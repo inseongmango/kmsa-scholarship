@@ -56,6 +56,7 @@ class Fetcher:
         self.timeout = timeout
         self._robots: dict[str, robotparser.RobotFileParser] = {}
         self._last: dict[str, float] = {}
+        self._cache: dict[str, requests.Response] = {}
 
     def _wait(self, host: str):
         gap = time.time() - self._last.get(host, 0)
@@ -84,6 +85,15 @@ class Fetcher:
         return rp.can_fetch(self.ua, url)
 
     def get(self, url: str, *, robots: bool = True, **kw) -> requests.Response:
+        cacheable = not kw
+        if cacheable and url in self._cache:
+            return self._cache[url]
+        r = self._get(url, robots=robots, **kw)
+        if cacheable:
+            self._cache[url] = r
+        return r
+
+    def _get(self, url: str, *, robots: bool = True, **kw) -> requests.Response:
         if robots and not self.allowed(url):
             raise RobotsBlocked(url)
         self._wait(urlparse(url).netloc)
@@ -337,14 +347,23 @@ def kosaf_row(row: dict, today: dt.date) -> dict | None:
     }
 
 
+# 네이버 검색 API는 2026년 7월부터 새 키를 네이버 클라우드 플랫폼의 NAVER API HUB에서만 발급한다.
+# 기본은 HUB 방식이고, 예전 개발자센터 키(2027년 6월까지 사용 가능)를 쓰면 NAVER_API=developers 로 바꾼다.
+NAVER_ENDPOINTS = {
+    "hub": ("https://naverapihub.apigw.ntruss.com/search/v1/news", "X-NCP-APIGW-API-KEY-ID", "X-NCP-APIGW-API-KEY"),
+    "developers": ("https://openapi.naver.com/v1/search/news.json", "X-Naver-Client-Id", "X-Naver-Client-Secret"),
+}
+
+
 def fetch_naver(f: Fetcher, src: dict, cid: str, secret: str) -> list[dict]:
+    url_, id_h, key_h = NAVER_ENDPOINTS.get(os.environ.get("NAVER_API", "hub").strip().lower() or "hub", NAVER_ENDPOINTS["hub"])
     out, seen = [], set()
     for q in src.get("queries", []):
         r = f.get(
-            "https://openapi.naver.com/v1/search/news.json",
+            url_,
             robots=False,
-            params={"query": q, "display": min(int(src.get("display", 50)), 100), "sort": "date"},
-            headers={"X-Naver-Client-Id": cid, "X-Naver-Client-Secret": secret},
+            params={"query": q, "display": min(int(src.get("display", 50)), 100), "sort": "date", "start": 1},
+            headers={id_h: cid, key_h: secret},
         ).json()
         for it in r.get("items", []):
             url = it.get("originallink") or it.get("link")
@@ -368,15 +387,25 @@ def load_state(path: Path) -> dict:
     return {"version": STATE_VERSION, "items": {}, "sources": {}}
 
 
-def run(cfg: dict, state: dict, today: dt.date) -> None:
+BOARD_KINDS = ("scholarship", "academic", "career")
+
+
+def match_tags(text: str, tags: dict) -> list[str]:
+    return [name for name, kws in (tags or {}).items() if any(k.lower() in text.lower() for k in kws)]
+
+
+def run(cfg: dict, state: dict, today: dt.date, board: str = "scholarship", fetcher: "Fetcher | None" = None) -> None:
+    """한 게시판(장학/학술/진로)의 수집을 실행한다. cfg 는 그 게시판의 settings 와 sources."""
     st = cfg.get("settings", {})
+    scholarship = board == "scholarship"
     inc, exc = st.get("include_keywords", ["장학"]), st.get("exclude_keywords", [])
+    tags_cfg = st.get("tags", {})
     max_age = dt.timedelta(days=int(st.get("max_post_age_days", 120)))
     detail_budget = int(st.get("max_detail_fetch_per_run", 80))
     llm_key, llm_model = os.environ.get("ANTHROPIC_API_KEY"), os.environ.get("LLM_MODEL", "claude-haiku-5-5")
-    llm_budget = int(st.get("max_llm_calls_per_run", 40)) if llm_key else 0
+    llm_budget = int(st.get("max_llm_calls_per_run", 40)) if (llm_key and scholarship) else 0
 
-    f = Fetcher(st.get("user_agent", "KMSA-ScholarshipBot/1.0"), float(st.get("request_delay_seconds", 2)))
+    f = fetcher or Fetcher(st.get("user_agent", "KMSA-ScholarshipBot/1.0"), float(st.get("request_delay_seconds", 2)))
     items: dict = state["items"]
     now = dt.datetime.now(KST).strftime("%Y-%m-%d %H:%M")
 
@@ -386,6 +415,7 @@ def run(cfg: dict, state: dict, today: dt.date) -> None:
         name, typ = src["name"], src["type"]
         src_inc = src.get("include_keywords", inc)
         src_exc = list(exc) + list(src.get("exclude_keywords", []))
+        also = src.get("also_require", [])  # 제목에 이 단어 중 하나도 있어야 함 (뉴스처럼 범위가 넓은 출처용)
         health = state["sources"].setdefault(name, {})
         health.update({"type": typ, "last_run": now})
         try:
@@ -407,11 +437,11 @@ def run(cfg: dict, state: dict, today: dt.date) -> None:
                 raise RuntimeError(f"알 수 없는 type: {typ}")
         except RobotsBlocked:
             health.update({"status": "robots 차단", "error": "사이트가 수집을 허용하지 않음(robots.txt)", "count": 0})
-            log.warning("[%s] robots.txt 차단", name)
+            log.warning("[%s/%s] robots.txt 차단", board, name)
             continue
         except Exception as e:  # noqa: BLE001 - 한 곳이 실패해도 나머지는 계속
             health.update({"status": "실패", "error": str(e)[:200], "count": 0})
-            log.warning("[%s] 실패: %s", name, e)
+            log.warning("[%s/%s] 실패: %s", board, name, e)
             continue
 
         if typ == "kosaf_api":
@@ -423,6 +453,8 @@ def run(cfg: dict, state: dict, today: dt.date) -> None:
         kept = 0
         for r in raw:
             if typ != "kosaf_api" and not title_ok(r["title"], src_inc, src_exc):
+                continue
+            if also and not any(k in r["title"] for k in also):
                 continue
             posted = r.get("posted")
             if posted and typ != "kosaf_api" and posted < today - max_age:
@@ -436,14 +468,18 @@ def run(cfg: dict, state: dict, today: dt.date) -> None:
                     "org": "", "apply_start": "", "apply_end": "", "target": "", "amount": "", "med": False, "scope": "", "region": False, "special": False,
                     "detail_done": False, "llm_done": False,
                 }
+                if not scholarship:
+                    it.update({"event_start": "", "event_end": "", "tags": []})
             it["last_seen"] = today.isoformat()
             it["title"] = r["title"]
             for k in ("org", "apply_start", "apply_end", "target", "amount", "med", "scope", "region", "special", "detail_done"):
                 if k in r:
                     it[k] = r[k]
+            if not scholarship:
+                it["tags"] = match_tags(f"{r['title']} {r.get('desc', '')[:300]}", tags_cfg)
             kept += 1
 
-            # 상세 페이지에서 기간·대상·금액 뽑기 (처음 한 번만)
+            # 상세 페이지에서 날짜·대상 등을 뽑기 (처음 한 번만)
             if not it.get("detail_done"):
                 ref = posted or today
                 text = r.get("desc", "")
@@ -458,11 +494,23 @@ def run(cfg: dict, state: dict, today: dt.date) -> None:
                         log.info("상세 페이지 실패 %s: %s", r["url"], e)
                 else:
                     it["detail_done"] = True
-                found = ex.extract_all(r["title"], text, ref)
+                if scholarship:
+                    found = ex.extract_all(r["title"], text, ref)
+                elif board == "academic":
+                    es, ee = ex.extract_event(r["title"], text, ref)
+                    a_s, a_e = ex.extract_period(text, ref, "") if text else (None, None)
+                    found = {"event_start": es.isoformat() if es else "", "event_end": ee.isoformat() if ee else "",
+                             "apply_start": a_s.isoformat() if a_s else "", "apply_end": a_e.isoformat() if a_e else "",
+                             "target": ex.extract_line(text, ex.TARGET_KEY, 90), "org": ex.extract_org(r["title"], text)}
+                    # 신청 마감이 행사일과 같거나 늦으면 행사 기간을 잘못 읽은 것으로 보고 버린다
+                    if found["apply_end"] and found["event_start"] and found["apply_end"] >= found["event_start"] and found["apply_start"] == found["event_start"]:
+                        found["apply_start"] = found["apply_end"] = ""
+                else:
+                    found = {}
                 for k, v in found.items():
                     if v and not it.get(k):
                         it[k] = v
-                if typ == "html_list" and not it.get("org"):
+                if typ in ("html_list", "rss") and not it.get("org"):
                     it["org"] = re.sub(r"^\(재\)|\(.*?\)$", "", name).strip()
                 if llm_budget > 0 and text and not it.get("llm_done"):
                     llm_budget -= 1
@@ -474,43 +522,84 @@ def run(cfg: dict, state: dict, today: dt.date) -> None:
                                 it[k] = v  # LLM 판단(scope)이 규칙보다 우선
         if typ in ("rss", "html_list") and not raw:
             health.update({"status": "확인 필요", "error": "게시글을 하나도 읽지 못함. 사이트 구조가 바뀌었거나 자바스크립트로만 열리는 게시판일 수 있음", "count": 0})
-            log.warning("[%s] 게시글 0건 - 구조 확인 필요", name)
+            log.warning("[%s/%s] 게시글 0건 - 구조 확인 필요", board, name)
             continue
         health.update({"status": "정상" if kept else "새 공고 없음", "error": "", "count": kept, "read": len(raw), "last_ok": now})
-        log.info("[%s] %d건", name, kept)
+        log.info("[%s/%s] %d건", board, name, kept)
 
-    # 오래된 공고 정리
+    # 오래된 항목 정리
     keep_closed = dt.timedelta(days=int(st.get("keep_closed_days", 60)))
     for iid in list(items):
         it = items[iid]
-        end = ex.parse_any_date(it.get("apply_end"))
         last = ex.parse_any_date(it.get("last_seen")) or today
+        if board == "career":
+            seen = ex.parse_any_date(it.get("posted")) or ex.parse_any_date(it.get("first_seen")) or today
+            if seen < today - max_age:
+                del items[iid]
+            continue
+        end = ex.parse_any_date(it.get("event_end") or it.get("event_start") or it.get("apply_end")) if board == "academic" \
+            else ex.parse_any_date(it.get("apply_end"))
         if (end and end < today - keep_closed) or (not end and last < today - max_age):
             del items[iid]
     state["generated"] = now
 
 
+def board_configs(cfg: dict) -> dict:
+    """sources.yaml 을 게시판별 설정으로 나눈다. 맨 위 settings/sources 는 장학금 게시판."""
+    base = dict(cfg.get("settings", {}))
+    out = {"scholarship": {"settings": base, "sources": cfg.get("sources", []), "meta": cfg.get("scholarship", {})}}
+    for key, b in (cfg.get("boards") or {}).items():
+        if key not in BOARD_KINDS or not b.get("enabled", True):
+            continue
+        st = {k: v for k, v in base.items() if k not in ("include_keywords", "exclude_keywords")}
+        st.update({k: v for k, v in b.items() if k not in ("sources", "title", "description", "enabled")})
+        out[key] = {"settings": st, "sources": b.get("sources", []), "meta": {"title": b.get("title"), "description": b.get("description")}}
+    return out
+
+
+OUTPUT_NAMES = {"scholarship": ("index.html", "scholarships.csv", "state.json"),
+                "academic": ("academic.html", "academic.csv", "state_academic.json"),
+                "career": ("career.html", "career.csv", "state_career.json")}
+
+
 def main():
-    ap = argparse.ArgumentParser(description="의대협 장학 공고 수집기")
+    ap = argparse.ArgumentParser(description="의대협 공고 수집기 (장학금·학술활동·진로교육)")
     ap.add_argument("--config", default=str(ROOT / "sources.yaml"))
-    ap.add_argument("--state", default=str(ROOT / "data" / "state.json"))
+    ap.add_argument("--data", default=str(ROOT / "data"))
     ap.add_argument("--out", default=str(ROOT / "docs"))
     ap.add_argument("--report", action="store_true", help="수집 없이 페이지만 다시 만들기")
     a = ap.parse_args()
     logging.basicConfig(level=logging.INFO, format="%(message)s")
 
     cfg = yaml.safe_load(Path(a.config).read_text(encoding="utf-8"))
-    state_path = Path(a.state)
-    state = load_state(state_path)
-    if not a.report:
-        run(cfg, state, today_kst())
-        state_path.parent.mkdir(parents=True, exist_ok=True)
-        state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
-    out = Path(a.out)
+    boards = board_configs(cfg)
+    st = cfg.get("settings", {})
+    fetcher = Fetcher(st.get("user_agent", "KMSA-ScholarshipBot/1.0"), float(st.get("request_delay_seconds", 2)))
+    data_dir, out = Path(a.data), Path(a.out)
+    data_dir.mkdir(parents=True, exist_ok=True)
     out.mkdir(parents=True, exist_ok=True)
-    write_html(state, out / "index.html")
-    write_csv(state, out / "scholarships.csv")
-    log.info("완료: 공고 %d건 → %s", len(state["items"]), out / "index.html")
+    nav = [(k, (boards[k]["meta"].get("title") or DEFAULT_TITLES[k]), OUTPUT_NAMES[k][0]) for k in BOARD_KINDS if k in boards]
+    today = today_kst()
+    for key, bcfg in boards.items():
+        html_name, csv_name, state_name = OUTPUT_NAMES[key]
+        state_path = data_dir / state_name
+        state = load_state(state_path)
+        if not a.report:
+            run(bcfg, state, today, board=key, fetcher=fetcher)
+            state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")
+        meta = {"key": key, "title": bcfg["meta"].get("title") or DEFAULT_TITLES[key],
+                "description": bcfg["meta"].get("description") or DEFAULT_DESCRIPTIONS[key], "nav": nav}
+        write_html(state, out / html_name, meta)
+        write_csv(state, out / csv_name, key)
+        log.info("완료: [%s] %d건 → %s", key, len(state["items"]), out / html_name)
+
+
+DEFAULT_TITLES = {"scholarship": "장학금 안내", "academic": "학술활동", "career": "진로·교육정보"}
+DEFAULT_DESCRIPTIONS = {
+    "scholarship": "대학과 상관없이 의대생이 지원할 수 있는 장학금",
+    "academic": "의대생이 참가할 수 있는 학회·학술대회·세미나·워크숍",
+    "career": "의사 국가시험, 수련·전공의, 의학교육 제도, 진로·전공 선택 소식",
+}
 
 
 if __name__ == "__main__":

@@ -23,7 +23,7 @@ RANGE_PART_RE = re.compile(_FULL.format(p="a") + _TAIL + _SEP + _PART.format(p="
 UNTIL_FULL_RE = re.compile(r"(?:~|마감\s*[:：]?)\s*" + _FULL.format(p="a") + r"|" + _FULL.format(p="b") + _TAIL.replace(r"(?:\s*까지)?", r"\s*까지"))
 UNTIL_PART_RE = re.compile(r"~\s*" + _PART.format(p="a") + r"|" + _PART.format(p="b") + r"(?:\s*\(\s*[월화수목금토일]?\s*\))?(?:\s*\d{1,2}\s*:\s*\d{2})?\s*까지")
 
-KEY_STRONG = re.compile(r"(신청|접수|모집|제출|지원)\s*(기간|기한|일정|마감)|마감\s*일?")
+KEY_STRONG = re.compile(r"(신청|접수|모집|제출|지원|사전\s*등록|등록)\s*(기간|기한|일정|마감)|마감\s*일?")
 KEY_WEAK = re.compile(r"기간|까지|마감")
 
 
@@ -116,6 +116,59 @@ def extract_period(text: str, ref: dt.date, title: str = "") -> tuple[dt.date | 
         e = _until_in(title, ref)
         if e:
             return None, e
+    return None, None
+
+
+# ---------------------------------------------------------------- 행사 일시 (학술활동용)
+EVENT_KEY = re.compile(r"일\s*시|일\s*자|개최\s*일?|행사\s*일|대회\s*일|날\s*짜|일\s*정\s*[:：]|(?:^|[\s□○■▶·\-])기\s*간(?:\s*[:：]|\s)")
+APPLY_WORDS = re.compile(r"신청|접수|등록|모집|제출|마감|발표|공모")
+TITLE_PAREN_RE = re.compile(r"[(\[]([^)\]]{3,30})[)\]]")
+TITLE_MD_RE = re.compile(
+    r"(?<![\d.])(1[0-2]|0?[1-9])\s*[./월]\s*(3[01]|[12]\d|0?[1-9])(?!\d)\s*일?(?:\s*\([월화수목금토일]\))?"
+    r"(?:\s*[~∼～\-]\s*(?:(1[0-2]|0?[1-9])\s*[./월]\s*)?(3[01]|[12]\d|0?[1-9])(?!\d)\s*일?)?"
+)
+
+
+def _single_in(line: str, ref: dt.date):
+    m = FULL_RE.search(line)
+    if m:
+        return _mk(m["ay"], m["am"], m["ad"])
+    m = re.search(_PART.format(p="a"), line)
+    if m:
+        return _infer_year(m["am"], m["ad"], ref)
+    return None
+
+
+def extract_event(title: str, text: str, ref: dt.date) -> tuple[dt.date | None, dt.date | None]:
+    """학술행사가 열리는 날(시작, 끝). 본문의 '일시/일자/개최' 줄을 먼저 보고, 없으면 제목의 '(11.12~13)' 같은 표기를 본다."""
+    lines = [ln.strip() for ln in re.split(r"[\r\n]+", text or "") if ln.strip()]
+    for i, ln in enumerate(lines):
+        if not EVENT_KEY.search(ln) or APPLY_WORDS.search(ln):
+            continue
+        cand = ln if re.search(r"\d", ln) else (ln + " " + (lines[i + 1] if i + 1 < len(lines) else ""))
+        r = _range_in(cand)
+        if r:
+            return r
+        d = _single_in(cand, ref)
+        if d:
+            return d, d
+    for chunk in [m.group(1) for m in TITLE_PAREN_RE.finditer(title or "")]:
+        if APPLY_WORDS.search(chunk):
+            continue
+        r = _range_in(chunk)
+        if r:
+            return r
+        m = TITLE_MD_RE.search(chunk)
+        if m:
+            s = _infer_year(m.group(1), m.group(2), ref)
+            if not s:
+                continue
+            if m.group(4):
+                e = _mk(s.year, m.group(3) or s.month, m.group(4))
+                if e and e < s:
+                    e = _mk(s.year + 1, m.group(3) or s.month, m.group(4))
+                return s, e or s
+            return s, s
     return None, None
 
 
