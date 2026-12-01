@@ -95,6 +95,11 @@ def _until_in(line: str, ref: dt.date):
 def extract_period(text: str, ref: dt.date, title: str = "") -> tuple[dt.date | None, dt.date | None]:
     """신청 시작일과 마감일을 찾는다. 신청·접수·모집이 들어간 줄을 먼저 본다."""
     lines = [ln.strip() for ln in re.split(r"[\r\n]+", text or "") if ln.strip()]
+    # 제목의 마감 표기('(~12/13)', '[마감 연장 ~12.20]')는 관리자가 직접 적은 것이라 본문보다 믿을 만하다
+    t_end = title_deadline(title, ref)
+    if t_end:
+        s, e = extract_period(text, ref, "") if text else (None, None)
+        return (s if s and s <= t_end else None), t_end
     strong = [ln for ln in lines if KEY_STRONG.search(ln)]
     weak = [ln for ln in lines if KEY_WEAK.search(ln) and ln not in strong]
     for group in (strong, weak):
@@ -117,6 +122,16 @@ def extract_period(text: str, ref: dt.date, title: str = "") -> tuple[dt.date | 
         if e:
             return None, e
     return None, None
+
+
+def title_deadline(title: str, ref: dt.date) -> dt.date | None:
+    """제목에 적힌 마감일. 범위('10.1~10.20')면 끝 날짜, '~12/13', '12.13 마감'이면 그 날짜."""
+    if not title:
+        return None
+    r = _range_in(title)
+    if r:
+        return r[1]
+    return _until_in(title, ref)
 
 
 # ---------------------------------------------------------------- 행사 일시 (학술활동용)

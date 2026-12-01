@@ -490,6 +490,13 @@ def run(cfg: dict, state: dict, today: dt.date, board: str = "scholarship", fetc
                     it.update({"event_start": "", "event_end": "", "tags": []})
             it["last_seen"] = today.isoformat()
             it["title"] = r["title"]
+            if scholarship and typ != "kosaf_api":
+                # 제목에 마감일이 있으면 매번 다시 본다 (마감 연장으로 제목이 바뀌는 경우가 많다)
+                te = ex.title_deadline(r["title"], posted or today)
+                if te:
+                    it["apply_end"] = te.isoformat()
+                    if it.get("apply_start") and it["apply_start"] > it["apply_end"]:
+                        it["apply_start"] = ""
             for k in ("org", "apply_start", "apply_end", "target", "amount", "med", "scope", "region", "special", "detail_done"):
                 if k in r:
                     it[k] = r[k]
