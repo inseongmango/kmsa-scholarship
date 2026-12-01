@@ -106,7 +106,7 @@ class Fetcher:
 
 # ====================================================================== 유틸
 def clean(s: str | None) -> str:
-    return re.sub(r"\s+", " ", html.unescape(s or "")).strip()
+    return re.sub(r"\s+", " ", html.unescape(s or "").replace("\ufeff", "").replace("\u200b", "")).strip()
 
 
 def canonical_url(url: str) -> str:
@@ -158,6 +158,24 @@ def parse_rss(content: bytes, base_url: str) -> list[dict]:
 POSTED_RE = re.compile(r"(?<!\d)((?:20)?\d{2}[.\-/]\d{1,2}[.\-/]\d{1,2})(?!\d)")
 
 
+HEADING_TAGS = ["h1", "h2", "h3", "h4", "h5", "strong", "b", "dt"]
+TITLE_CLASS = re.compile(r"tit|subj|head", re.I)
+
+
+def anchor_title(a) -> str:
+    """링크 글자에서 제목만. 뉴스 목록처럼 링크 안에 제목·요약·날짜·분류가 함께 들어 있으면 제목 부분만 고른다."""
+    if a.get("title") and len(clean(a["title"])) >= 4:
+        return clean(a["title"])
+    full = clean(a.get_text(" "))
+    parts = [clean(x) for x in a.stripped_strings if clean(x)]
+    if len(parts) <= 1:
+        return full
+    for h in [a.find(HEADING_TAGS), a.find(class_=TITLE_CLASS)]:
+        if h is not None and len(clean(h.get_text(" "))) >= 4:
+            return clean(h.get_text(" "))
+    return parts[0] if len(parts[0]) >= 8 else full
+
+
 def parse_html_list(text: str, base_url: str, link_pattern: str | None = None, keywords: list[str] | None = None) -> list[dict]:
     """게시판 목록에서 글 제목·링크·게시일을 뽑는다.
 
@@ -179,7 +197,7 @@ def parse_html_list(text: str, base_url: str, link_pattern: str | None = None, k
             if not pat.search(href):
                 continue
             url = urljoin(base_url, href)
-            title = clean(a.get("title") or a.get_text(" "))
+            title = anchor_title(a)
             title = re.sub(r"(\s+(새글|NEW|new|N|첨부파일|파일|댓글\s*\d+)|\s*\[\d+\])+\s*$", "", title)
             if len(title) < 4 or (title, url) in seen:
                 continue
@@ -476,7 +494,8 @@ def run(cfg: dict, state: dict, today: dt.date, board: str = "scholarship", fetc
                 if k in r:
                     it[k] = r[k]
             if not scholarship:
-                it["tags"] = match_tags(f"{r['title']} {r.get('desc', '')[:300]}", tags_cfg)
+                it["tags"] = match_tags(r["title"], tags_cfg)  # 분류는 제목만 보고 붙인다 (요약문의 단어는 엉뚱한 분류를 만든다)
+                it["news"] = bool(src.get("news"))
             kept += 1
 
             # 상세 페이지에서 날짜·대상 등을 뽑기 (처음 한 번만)
@@ -557,6 +576,7 @@ def board_configs(cfg: dict) -> dict:
     return out
 
 
+BOARD_SCHEMA = 2
 OUTPUT_NAMES = {"scholarship": ("index.html", "scholarships.csv", "state.json"),
                 "academic": ("academic.html", "academic.csv", "state_academic.json"),
                 "career": ("career.html", "career.csv", "state_career.json")}
@@ -584,6 +604,8 @@ def main():
         html_name, csv_name, state_name = OUTPUT_NAMES[key]
         state_path = data_dir / state_name
         state = load_state(state_path)
+        if key != "scholarship" and state.get("schema") != BOARD_SCHEMA:
+            state = {"version": STATE_VERSION, "items": {}, "sources": {}, "schema": BOARD_SCHEMA}  # 수집 규칙이 크게 바뀌면 한 번 새로 모은다
         if not a.report:
             run(bcfg, state, today, board=key, fetcher=fetcher)
             state_path.write_text(json.dumps(state, ensure_ascii=False, indent=1), encoding="utf-8")

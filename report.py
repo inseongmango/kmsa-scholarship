@@ -206,6 +206,7 @@ details[open] summary{border-bottom:1px solid var(--hairline)}
   <label class="chip"><input type="checkbox" id="fNew"> 새 글만</label>
   <label class="chip"><input type="checkbox" id="fDone"> 게시 완료 숨기기</label>
   <label class="chip" data-kinds="scholarship"><input type="checkbox" id="fRegion"> 지역 제한 포함</label>
+  <label class="chip" data-kinds="academic career"><input type="checkbox" id="fNoNews"> 기사 빼고 공지만</label>
   <select id="fTag" data-kinds="academic career"><option value="">전체 분류</option></select>
   <select id="fSrc"><option value="">전체 출처</option></select>
   <select id="sort"></select>
@@ -291,6 +292,7 @@ function badges(it) {
     if (it.region) h += '<span class="badge b-region">지역 제한</span>';
     if (it.special) h += '<span class="badge b-region">특정 대상</span>';
   } else {
+    if (it.news) h += '<span class="badge b-unknown">기사</span>';
     h += (it.tags || []).map(t => `<span class="badge b-open">${esc(t)}</span>`).join('');
   }
   return h;
@@ -335,6 +337,7 @@ function render() {
     if ($('fOpen').checked && isClosed(it)) return false;
     if ($('fNew').checked && !isNew(it)) return false;
     if ($('fDone').checked && done[it.id]) return false;
+    if ($('fNoNews').checked && it.news) return false;
     if ($('fTag').value && !(it.tags || []).includes($('fTag').value)) return false;
     if ($('fSrc').value && it.source !== $('fSrc').value && !(it.others||[]).some(o => o.source === $('fSrc').value)) return false;
     if (q && ![it.title, it.org, it.target, it.amount, it.source, (it.tags || []).join(' ')].join(' ').toLowerCase().includes(q)) return false;
@@ -375,7 +378,7 @@ function init() {
   $('fSrc').innerHTML += srcs.map(s => `<option>${esc(s)}</option>`).join('');
   $('health').innerHTML = Object.entries(DATA.sources).map(([n, h]) =>
     `<tr><td>${esc(n)}</td><td class="${h.status === '정상' ? 'st-ok' : h.status === '새 공고 없음' ? 'st-none' : 'st-bad'}">${esc(h.status === '새 공고 없음' && KIND !== 'scholarship' ? '새 글 없음' : (h.status || '-'))}</td><td>${h.count ?? '-'}${h.read != null ? ` <span class="sub">(글 ${h.read}개 확인)</span>` : ''}</td><td>${esc(h.last_ok || '-')}</td><td>${esc(h.error || '')}</td></tr>`).join('');
-  ['q', 'fMed', 'fOpen', 'fNew', 'fDone', 'fRegion', 'fTag', 'fSrc', 'sort'].forEach(id => $(id).addEventListener('input', render));
+  ['q', 'fMed', 'fOpen', 'fNew', 'fDone', 'fRegion', 'fNoNews', 'fTag', 'fSrc', 'sort'].forEach(id => $(id).addEventListener('input', render));
   $('rows').addEventListener('click', async e => {
     const b = e.target.closest('button.copy');
     if (!b) return;

@@ -120,36 +120,42 @@ boards:
     description: 의대생이 참가할 수 있는 외부 학회·학술대회·세미나·심포지엄·워크숍
     max_post_age_days: 120
     keep_closed_days: 30           # 행사가 끝나고 이 기간이 지나면 목록에서 정리
-    include_keywords: [학술대회, 학회, 심포지엄, 세미나, 포럼, 워크숍, 워크샵, 컨퍼런스, 콘퍼런스, 학술, 초록, 경진대회, 공모전, 캠프, 리더십, 스칼라십, 사전등록]
-    exclude_keywords: [결과, 수상자, 명단, 성료, 사진, 후기, 신임교수, 교수, 교원, 채용, 입찰, 회비, 이사회, 총회, 선거, 연기, 취소]
+    include_keywords: [학술대회, 학회, 심포지엄, 세미나, 포럼, 워크숍, 워크샵, 컨퍼런스, 콘퍼런스, 학술, 초록, 경진대회, 공모전, 캠프, 리더십, 스칼라십, 사전등록, 리더를 만나다]
+    exclude_keywords: [결과, 수상, 학술상, 명단, 성료, 사진, 후기, 신임교수, 교수 연수, 교원, 채용, 입찰, 회비, 이사회, 총회, 선거, 연기, 취소, 부고, 부음, 인사]
     tags:
       학술대회·학회: [학술대회, 학회, 컨퍼런스, 콘퍼런스, 초록]
-      세미나·포럼: [세미나, 포럼, 심포지엄]
+      세미나·포럼: [세미나, 포럼, 심포지엄, 리더를 만나다]
       워크숍·캠프: [워크숍, 워크샵, 캠프, 리더십]
       공모전·대회: [공모전, 경진대회]
     sources:
-      - name: 한국의과대학·의학전문대학원협회 공지
+      # 의대협회(KAMC) 공지 목록·본문은 자바스크립트로 그려져 읽을 수 없다. 대신 첫 화면에 뜨는
+      # '공지사항(m_cd=14)'과 '유관기관 소식(m_cd=19)' 최근 글 제목을 읽는다. 날짜는 제목의 (11.12~13) 같은 표기에서 뽑는다.
+      - name: 한국의과대학·의학전문대학원협회
         type: html_list
-        url: https://www.kamc.kr/main/index.php?m_cd=14
-        link_pattern: "m_cd=14&b_id=\\d+"
+        url: https://www.kamc.kr/
+        link_pattern: "m_cd=(14|19)&b_id=\\d+"
+        fetch_detail: false
 
       - name: 한국의학교육학회 공지
         type: html_list
         url: https://www.ksmed.or.kr/html/?pmode=BBBS0029000006
         link_pattern: "smode=view&seq=\\d+"
 
-      - name: 한국의학교육학회 행사
-        type: html_list
-        url: https://www.ksmed.or.kr/html/?pmode=inputList
-        link_pattern: "pmode=inputList&smode=view"
-
-      # 학회 소식 기사 중 학생이 참가할 수 있는 것만 (제목에 아래 단어가 있을 때)
+      # 기사: 학생이 참가할 수 있는 행사만 (제목에 아래 단어가 있을 때)
       - name: 데일리메디 학술·학회
         type: html_list
         url: https://dailymedi.com/news/news_list.php?ca_id=2203
         link_pattern: "news_view\\.php\\?.*wr_id=\\d+"
         fetch_detail: false
-        also_require: [의대생, 의학과, 의과대학, 학생]
+        news: true
+        also_require: [의대생, 의학과 학생, 학생 참가, 학생 세션, 참가자 모집, 사전등록, 초록 접수, 초록 모집]
+
+      - name: 청년의사
+        type: rss
+        url: https://www.docdocdoc.co.kr/rss/allArticle.xml
+        fetch_detail: false
+        news: true
+        also_require: [의대생, 의학과 학생, 학생 참가, 학생 세션, 참가자 모집, 사전등록, 초록 접수, 초록 모집]
 
     # 자동 수집이 안 되는 곳 (사이트가 수집을 막음) - 관리자가 직접 확인
     #   - 대한의사협회 (kma.org) 학술·행사 안내
@@ -159,18 +165,18 @@ boards:
     title: 진로·교육정보
     description: 전공 선택, 의학교육 제도, 의사 국가시험 일정, 수련(인턴·전공의) 정보
     max_post_age_days: 60          # 진로 소식은 날짜가 없어 이 기간이 지나면 정리
-    include_keywords: [국시, 국가시험, 실기시험, 필기시험, 전공의, 인턴, 레지던트, 수련, 전문의, 의학교육, 평가인증, 의평원, 교육과정, 임상실습, 진로, 전공 선택, 지원율, 진료과, 의대생, 의과대학, 의대 정원, 의대정원, 졸업생, 학사, 휴학, 복학, 복귀]
-    exclude_keywords: [부고, 인사, 동정, 결혼, 광고, 신임교수, 교수 채용, 입찰]
+    include_keywords: [국시, 국가시험, 실기시험, 필기시험, 전공의, 인턴, 레지던트, 수련, 전문의, 의학교육, 평가인증, 의평원, 교육과정, 임상실습, 진로, 전공 선택, 지원율, 진료과, 필수과, 의대생, 의과대학, 의대 정원, 의대정원, 증원, 지역의사, 졸업생, 휴학, 복학, 복귀]
+    exclude_keywords: [부고, 부음, 인사, 동정, 결혼, 광고, 신간, 칼럼, 수상, 표창, 학술상, 훈장, 임명, 취임, 명예영사, 노사, 신임교수, 교수 채용, 입찰]
     tags:
       국시: [국시, 국가시험, 실기시험, 필기시험]
       수련·전공의: [전공의, 인턴, 레지던트, 수련, 전문의]
-      의학교육 제도: [의학교육, 평가인증, 의평원, 교육과정, 임상실습, 정원, 학사, 휴학, 복학]
-      진로·전공: [진로, 전공 선택, 지원율, 진료과]
+      의학교육 제도: [의학교육, 평가인증, 의평원, 교육과정, 임상실습, 정원, 증원, 지역의사, 휴학, 복학]
+      진로·전공: [진로, 전공 선택, 지원율, 진료과, 필수과, 서브인턴]
     sources:
-      - name: 한국의과대학·의학전문대학원협회 공지
+      - name: 한국의과대학·의학전문대학원협회
         type: html_list
-        url: https://www.kamc.kr/main/index.php?m_cd=14
-        link_pattern: "m_cd=14&b_id=\\d+"
+        url: https://www.kamc.kr/
+        link_pattern: "m_cd=(14|19)&b_id=\\d+"
         fetch_detail: false
 
       - name: 한국의학교육학회 공지
@@ -184,13 +190,14 @@ boards:
         url: https://dailymedi.com/news/news_list.php?ca_id=2204
         link_pattern: "news_view\\.php\\?.*wr_id=\\d+"
         fetch_detail: false
+        news: true
 
+      # 전체 기사 피드(최근 50건 정도)라 하루 두 번 돌면 빠짐없이 훑는다. 위 키워드가 제목에 있는 기사만 남는다.
       - name: 청년의사
         type: rss
         url: https://www.docdocdoc.co.kr/rss/allArticle.xml
         fetch_detail: false
-        # 전체 기사 피드라 범위가 넓다. 의대생·수련과 직접 관련된 기사만 남긴다.
-        also_require: [의대생, 의과대학, 의학교육, 국시, 국가시험, 전공의, 인턴, 수련, 의평원, 진로, 지원율]
+        news: true
 
     # 자동 수집이 안 되는 곳 (사이트가 수집을 막음) - 관리자가 직접 확인
     #   - 한국보건의료인국가시험원 (kuksiwon.or.kr) 의사 국시 시행계획·합격자 발표
