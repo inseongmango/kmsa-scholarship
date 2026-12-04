@@ -19,28 +19,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04",
-   "special": false
-  },
-  "948c1b16bf91ae85": {
-   "id": "948c1b16bf91ae85",
-   "title": "통일간호리더장학금",
-   "url": "http://www.gbanurse.or.kr/",
-   "source": "한국장학재단 학자금지원정보",
-   "source_type": "kosaf_api",
-   "posted": "2026-10-26",
-   "first_seen": "2026-11-24",
-   "org": "대한간호협회",
-   "apply_start": "2026-10-26",
-   "apply_end": "2026-12-04",
-   "target": "북한에서 이주하여 현재 간호대학(원)에 재학 중인 자",
-   "amount": "기관확인필요",
-   "med": false,
-   "scope": "other",
-   "region": false,
-   "detail_done": true,
-   "llm_done": false,
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "special": false
   },
   "149d22ed6a44b3f2": {
@@ -61,7 +40,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "special": false
   },
   "61c9e63a57838521": {
@@ -82,7 +61,7 @@
    "region": true,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "special": true
   },
   "5060706a1755a93e": {
@@ -103,50 +82,8 @@
    "region": true,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "special": true
-  },
-  "f08743b591acf33d": {
-   "id": "f08743b591acf33d",
-   "title": "대학생장학금",
-   "url": "https://www.inje.go.kr",
-   "source": "한국장학재단 학자금지원정보",
-   "source_type": "kosaf_api",
-   "posted": "2026-01-19",
-   "first_seen": "2026-11-24",
-   "org": "(재)인제군장학회",
-   "apply_start": "2026-01-19",
-   "apply_end": "2026-12-04",
-   "target": "전공 무관 / 신청일 현재 관내에 주소를 두고 1년 이상 거주하고 있는 군민의 자녀 … / 저소득층·장애인의 자녀 및 예체능 특기자 우선 선발 후 일반 대학생 …",
-   "amount": "500만원",
-   "med": false,
-   "scope": "open",
-   "region": true,
-   "detail_done": true,
-   "llm_done": false,
-   "last_seen": "2026-12-04",
-   "special": true
-  },
-  "dc95401de9d2cc7b": {
-   "id": "dc95401de9d2cc7b",
-   "title": "예/체능특기자장학금",
-   "url": "https://www.inje.go.kr",
-   "source": "한국장학재단 학자금지원정보",
-   "source_type": "kosaf_api",
-   "posted": "2026-01-19",
-   "first_seen": "2026-11-24",
-   "org": "(재)인제군장학회",
-   "apply_start": "2026-01-19",
-   "apply_end": "2026-12-04",
-   "target": "신청일 현재 관내에 주소를 두고 1년 이상 거주하고 있는 군민의 자녀 … / 직전 학년도에 도 공인대회 2위 이내 입상경력이 있거나 전국단위 공인대회 3위 이내…",
-   "amount": "대학생 : 500만원",
-   "med": false,
-   "scope": "other",
-   "region": true,
-   "detail_done": true,
-   "llm_done": false,
-   "last_seen": "2026-12-04",
-   "special": false
   },
   "45055c1075f6596b": {
    "id": "45055c1075f6596b",
@@ -166,7 +103,7 @@
    "region": true,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "special": false
   },
   "8e7153271fa6b915": {
@@ -187,7 +124,7 @@
    "region": true,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "special": false
   },
   "473169f21ea90157": {
@@ -208,7 +145,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "special": true
   },
   "02c12125f3831d59": {
@@ -229,7 +166,7 @@
    "region": true,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "special": false
   },
   "8147f16fa5e3e461": {
@@ -250,7 +187,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04",
+   "last_seen": "2026-12-05",
    "special": false
   },
   "c5028142794b6e2e": {
@@ -271,7 +208,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "b675ec78a610c2c3": {
    "id": "b675ec78a610c2c3",
@@ -291,7 +228,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "6d51353e1bbe6ba1": {
    "id": "6d51353e1bbe6ba1",
@@ -311,7 +248,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "8fa2e5bc523ee12d": {
    "id": "8fa2e5bc523ee12d",
@@ -331,7 +268,7 @@
    "region": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   },
   "010be02000fab64e": {
    "id": "010be02000fab64e",
@@ -372,81 +309,81 @@
    "special": false,
    "detail_done": true,
    "llm_done": false,
-   "last_seen": "2026-12-04"
+   "last_seen": "2026-12-05"
   }
  },
  "sources": {
   "한국장학재단 학자금지원정보": {
    "type": "kosaf_api",
-   "last_run": "2026-12-04 20:05",
+   "last_run": "2026-12-05 00:57",
    "status": "정상",
    "error": "",
-   "count": 12,
-   "read": 12,
-   "last_ok": "2026-12-04 20:05"
+   "count": 9,
+   "read": 9,
+   "last_ok": "2026-12-05 00:57"
   },
   "(재)보건장학회": {
    "type": "html_list",
-   "last_run": "2026-12-04 20:05",
+   "last_run": "2026-12-05 00:57",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 5,
-   "last_ok": "2026-12-04 20:05"
+   "last_ok": "2026-12-05 00:57"
   },
   "아산사회복지재단": {
    "type": "html_list",
-   "last_run": "2026-12-04 20:05",
+   "last_run": "2026-12-05 00:57",
    "status": "정상",
    "error": "",
    "count": 4,
    "read": 10,
-   "last_ok": "2026-12-04 20:05"
+   "last_ok": "2026-12-05 00:57"
   },
   "공공보건의료교육훈련센터(공중보건장학)": {
    "type": "html_list",
-   "last_run": "2026-12-04 20:05",
+   "last_run": "2026-12-05 00:57",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 16,
-   "last_ok": "2026-12-04 20:05"
+   "last_ok": "2026-12-05 00:57"
   },
   "관정이종환교육재단": {
    "type": "html_list",
-   "last_run": "2026-12-04 20:05",
+   "last_run": "2026-12-05 00:57",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 15,
-   "last_ok": "2026-12-04 20:05"
+   "last_ok": "2026-12-05 00:57"
   },
   "종근당고촌재단": {
    "type": "html_list",
-   "last_run": "2026-12-04 20:05",
-   "status": "확인 필요",
-   "error": "게시글을 하나도 읽지 못함. 사이트 구조가 바뀌었거나 자바스크립트로만 열리는 게시판일 수 있음",
+   "last_run": "2026-12-05 00:57",
+   "status": "robots 차단",
+   "error": "사이트가 수집을 허용하지 않음(robots.txt)",
    "count": 0,
    "read": 8,
    "last_ok": "2026-12-01 05:15"
   },
   "우양재단": {
    "type": "html_list",
-   "last_run": "2026-12-04 20:05",
+   "last_run": "2026-12-05 00:57",
    "status": "정상",
    "error": "",
    "count": 1,
    "read": 18,
-   "last_ok": "2026-12-04 20:05"
+   "last_ok": "2026-12-05 00:57"
   },
   "DB김준기문화재단": {
    "type": "html_list",
-   "last_run": "2026-12-04 20:05",
+   "last_run": "2026-12-05 00:57",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 4,
-   "last_ok": "2026-12-04 20:05"
+   "last_ok": "2026-12-05 00:57"
   },
   "네이버 뉴스 검색": {
    "type": "naver_news",
@@ -456,5 +393,5 @@
    "count": 0
   }
  },
- "generated": "2026-12-04 20:05"
+ "generated": "2026-12-05 00:57"
 }
