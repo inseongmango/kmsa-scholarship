@@ -3005,46 +3005,74 @@
    ],
    "last_seen": "2026-12-06",
    "news": true
+  },
+  "d252a92d0c2e2d49": {
+   "id": "d252a92d0c2e2d49",
+   "title": "전공의 지원율 1위는 성형외과…'살리겠다' 필수과는 '0명' 속출",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045240",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-06",
+   "first_seen": "2026-12-06",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의",
+    "진로·전공"
+   ],
+   "last_seen": "2026-12-06",
+   "news": true
   }
  },
  "sources": {
   "한국의과대학·의학전문대학원협회": {
    "type": "html_list",
-   "last_run": "2026-12-06 01:23",
+   "last_run": "2026-12-06 12:19",
    "status": "정상",
    "error": "",
    "count": 1,
    "read": 8,
-   "last_ok": "2026-12-06 01:23"
+   "last_ok": "2026-12-06 12:19"
   },
   "한국의학교육학회 공지": {
    "type": "html_list",
-   "last_run": "2026-12-06 01:23",
+   "last_run": "2026-12-06 12:19",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 10,
-   "last_ok": "2026-12-06 01:23"
+   "last_ok": "2026-12-06 12:19"
   },
   "데일리메디 의대·전공의": {
    "type": "html_list",
-   "last_run": "2026-12-06 01:23",
+   "last_run": "2026-12-06 12:19",
    "status": "정상",
    "error": "",
    "count": 22,
    "read": 58,
-   "last_ok": "2026-12-06 01:23"
+   "last_ok": "2026-12-06 12:19"
   },
   "청년의사": {
    "type": "rss",
-   "last_run": "2026-12-06 01:23",
+   "last_run": "2026-12-06 12:19",
    "status": "정상",
    "error": "",
-   "count": 47,
+   "count": 45,
    "read": 50,
-   "last_ok": "2026-12-06 01:23"
+   "last_ok": "2026-12-06 12:19"
   }
  },
  "schema": 2,
- "generated": "2026-12-06 01:23"
+ "generated": "2026-12-06 12:19"
 }
