@@ -1570,7 +1570,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "9cc6316dc5e26913": {
@@ -1597,7 +1597,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "da51b8fffa310d09": {
@@ -1624,7 +1624,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "eddd5400999e9350": {
@@ -1651,7 +1651,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "1b67e50ff01072a6": {
@@ -1678,7 +1678,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "0c2f684e160e8763": {
@@ -1705,7 +1705,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "f6412fd2ecab82bc": {
@@ -1732,7 +1732,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "1e4c103120573101": {
@@ -1759,7 +1759,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "110bebce5ed00dfd": {
@@ -1786,7 +1786,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "6729a58fc884987b": {
@@ -1813,7 +1813,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "c6693af1595c845f": {
@@ -1840,7 +1840,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "b9cf411a862658d6": {
@@ -2921,7 +2921,7 @@
    "tags": [
     "진로·전공"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "0af2c79ded6696db": {
@@ -3003,7 +3003,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "d252a92d0c2e2d49": {
@@ -3031,7 +3031,7 @@
     "수련·전공의",
     "진로·전공"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "327c4001a1809abf": {
@@ -3056,7 +3056,7 @@
    "event_start": "",
    "event_end": "",
    "tags": [],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "570606eabd84dcf0": {
@@ -3083,7 +3083,7 @@
    "tags": [
     "의학교육 제도"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "ac114084ae005464": {
@@ -3110,7 +3110,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "0d3f1780e61c248b": {
@@ -3137,7 +3137,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
    "news": true
   },
   "517a30c161aacd9e": {
@@ -3165,48 +3165,183 @@
     "의학교육 제도",
     "진로·전공"
    ],
-   "last_seen": "2026-12-07",
+   "last_seen": "2026-12-08",
+   "news": true
+  },
+  "4fa76c3cb5daf0d4": {
+   "id": "4fa76c3cb5daf0d4",
+   "title": "[서울대학교 의과대학] 2027년 서울대학교병원 외과 동계 서브인턴 모집",
+   "url": "https://www.kamc.kr/main/index.php?m_cd=19&b_id=20261103104313299",
+   "source": "한국의과대학·의학전문대학원협회",
+   "source_type": "html_list",
+   "posted": "2026-11-03",
+   "first_seen": "2026-12-08",
+   "org": "한국의과대학·의학전문대학원협회",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의",
+    "진로·전공"
+   ],
+   "last_seen": "2026-12-08",
+   "news": false
+  },
+  "21f0ee7346029477": {
+   "id": "21f0ee7346029477",
+   "title": "[단독] 무너지는 내과…전공의 지원율 66.5% ‘충격’",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045276",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-07",
+   "first_seen": "2026-12-08",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의",
+    "진로·전공"
+   ],
+   "last_seen": "2026-12-08",
+   "news": true
+  },
+  "cedc4ed9f51e3ac9": {
+   "id": "cedc4ed9f51e3ac9",
+   "title": "[2027년도 전공의 모집] 제주대병원",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045275",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-07",
+   "first_seen": "2026-12-08",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-08",
+   "news": true
+  },
+  "5cebb5f513911934": {
+   "id": "5cebb5f513911934",
+   "title": "순천향대천안병원, 전공의 AI 교육…진료·연구 활용부터 윤리까지",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045266",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-07",
+   "first_seen": "2026-12-08",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-08",
+   "news": true
+  },
+  "0c078c7c8370f15b": {
+   "id": "0c078c7c8370f15b",
+   "title": "심장수술 후 빠른 일상 복귀…삼성서울병원, 재활 공간 3배 확대",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045260",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-07",
+   "first_seen": "2026-12-08",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [],
+   "last_seen": "2026-12-08",
    "news": true
   }
  },
  "sources": {
   "한국의과대학·의학전문대학원협회": {
    "type": "html_list",
-   "last_run": "2026-12-07 12:35",
+   "last_run": "2026-12-08 05:46",
    "status": "정상",
    "error": "",
    "count": 1,
    "read": 8,
-   "last_ok": "2026-12-07 12:35"
+   "last_ok": "2026-12-08 05:46"
   },
   "한국의학교육학회 공지": {
    "type": "html_list",
-   "last_run": "2026-12-07 12:35",
+   "last_run": "2026-12-08 05:46",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 10,
-   "last_ok": "2026-12-07 12:35"
+   "last_ok": "2026-12-08 05:46"
   },
   "데일리메디 의대·전공의": {
    "type": "html_list",
-   "last_run": "2026-12-07 12:35",
-   "status": "정상",
-   "error": "",
-   "count": 21,
+   "last_run": "2026-12-08 05:46",
+   "status": "실패",
+   "error": "('Connection aborted.', RemoteDisconnected('Remote end closed connection without response'))",
+   "count": 0,
    "read": 58,
    "last_ok": "2026-12-07 12:35"
   },
   "청년의사": {
    "type": "rss",
-   "last_run": "2026-12-07 12:35",
+   "last_run": "2026-12-08 05:46",
    "status": "정상",
    "error": "",
-   "count": 29,
+   "count": 23,
    "read": 50,
-   "last_ok": "2026-12-07 12:35"
+   "last_ok": "2026-12-08 05:46"
   }
  },
  "schema": 2,
- "generated": "2026-12-07 12:35"
+ "generated": "2026-12-08 05:46"
 }
