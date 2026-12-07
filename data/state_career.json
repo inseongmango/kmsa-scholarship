@@ -3033,46 +3033,180 @@
    ],
    "last_seen": "2026-12-07",
    "news": true
+  },
+  "327c4001a1809abf": {
+   "id": "327c4001a1809abf",
+   "title": "“신경과 꼭 가고 싶다” 의대생·젊은의사들 사로잡은 ‘뇌 과학’의 매력",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045255",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-07",
+   "first_seen": "2026-12-07",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [],
+   "last_seen": "2026-12-07",
+   "news": true
+  },
+  "570606eabd84dcf0": {
+   "id": "570606eabd84dcf0",
+   "title": "'보낼' 법은 있고 '남길' 방안은 없다…젊은 의사들, 지역의사제 '실패' 경고",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045160",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-07",
+   "first_seen": "2026-12-07",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "의학교육 제도"
+   ],
+   "last_seen": "2026-12-07",
+   "news": true
+  },
+  "ac114084ae005464": {
+   "id": "ac114084ae005464",
+   "title": "[2027년도 전공의 모집] 원주세브란스기독병원",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045259",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-07",
+   "first_seen": "2026-12-07",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-07",
+   "news": true
+  },
+  "0d3f1780e61c248b": {
+   "id": "0d3f1780e61c248b",
+   "title": "'번아웃' 내몰린 심초음파 전문의들…“현행 수가로는 필수 의료 한계”",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045257",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-07",
+   "first_seen": "2026-12-07",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-07",
+   "news": true
+  },
+  "517a30c161aacd9e": {
+   "id": "517a30c161aacd9e",
+   "title": "엇나간 ‘5 대 5’…필수과, 지방은 지원자 없고 수도권은 정원 부족",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045244",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-07",
+   "first_seen": "2026-12-07",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "의학교육 제도",
+    "진로·전공"
+   ],
+   "last_seen": "2026-12-07",
+   "news": true
   }
  },
  "sources": {
   "한국의과대학·의학전문대학원협회": {
    "type": "html_list",
-   "last_run": "2026-12-07 01:23",
+   "last_run": "2026-12-07 12:35",
    "status": "정상",
    "error": "",
    "count": 1,
    "read": 8,
-   "last_ok": "2026-12-07 01:23"
+   "last_ok": "2026-12-07 12:35"
   },
   "한국의학교육학회 공지": {
    "type": "html_list",
-   "last_run": "2026-12-07 01:23",
+   "last_run": "2026-12-07 12:35",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 10,
-   "last_ok": "2026-12-07 01:23"
+   "last_ok": "2026-12-07 12:35"
   },
   "데일리메디 의대·전공의": {
    "type": "html_list",
-   "last_run": "2026-12-07 01:23",
+   "last_run": "2026-12-07 12:35",
    "status": "정상",
    "error": "",
    "count": 21,
    "read": 58,
-   "last_ok": "2026-12-07 01:23"
+   "last_ok": "2026-12-07 12:35"
   },
   "청년의사": {
    "type": "rss",
-   "last_run": "2026-12-07 01:23",
+   "last_run": "2026-12-07 12:35",
    "status": "정상",
    "error": "",
-   "count": 38,
+   "count": 29,
    "read": 50,
-   "last_ok": "2026-12-07 01:23"
+   "last_ok": "2026-12-07 12:35"
   }
  },
  "schema": 2,
- "generated": "2026-12-07 01:23"
+ "generated": "2026-12-07 12:35"
 }
