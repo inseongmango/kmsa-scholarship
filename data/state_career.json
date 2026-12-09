@@ -3384,46 +3384,156 @@
    ],
    "last_seen": "2026-12-09",
    "news": true
+  },
+  "71b6dedda32fa6bb": {
+   "id": "71b6dedda32fa6bb",
+   "title": "대전협 “전공의 정원 5:5 배정 폐기” 촉구",
+   "url": "https://dailymedi.com/news/news_view.php?ca_id=2204&wr_id=943481",
+   "source": "데일리메디 의대·전공의",
+   "source_type": "html_list",
+   "posted": "",
+   "first_seen": "2026-12-09",
+   "org": "데일리메디 의대·전공의",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의",
+    "의학교육 제도"
+   ],
+   "last_seen": "2026-12-09",
+   "news": true
+  },
+  "f8a9273f4f2c0852": {
+   "id": "f8a9273f4f2c0852",
+   "title": "지방 전공의 정원 늘리면 뭐 하나…대전협 \"5대 5 폐기하라\"",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045350",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-09",
+   "first_seen": "2026-12-09",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의",
+    "의학교육 제도"
+   ],
+   "last_seen": "2026-12-09",
+   "news": true
+  },
+  "468bffeee07aa585": {
+   "id": "468bffeee07aa585",
+   "title": "미프지미소 허가에 산부인과醫 \"전문의 처방 의무화해야\"",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045343",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-09",
+   "first_seen": "2026-12-09",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-09",
+   "news": true
+  },
+  "51792477c916c868": {
+   "id": "51792477c916c868",
+   "title": "검체검사 수가 인하 ‘직격탄’…진단검사의학과 지원율 106%→59.5%",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045312",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-09",
+   "first_seen": "2026-12-09",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "진로·전공"
+   ],
+   "last_seen": "2026-12-09",
+   "news": true
   }
  },
  "sources": {
   "한국의과대학·의학전문대학원협회": {
    "type": "html_list",
-   "last_run": "2026-12-09 04:32",
+   "last_run": "2026-12-09 15:49",
    "status": "정상",
    "error": "",
    "count": 1,
    "read": 8,
-   "last_ok": "2026-12-09 04:32"
+   "last_ok": "2026-12-09 15:49"
   },
   "한국의학교육학회 공지": {
    "type": "html_list",
-   "last_run": "2026-12-09 04:32",
+   "last_run": "2026-12-09 15:49",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 10,
-   "last_ok": "2026-12-09 04:32"
+   "last_ok": "2026-12-09 15:49"
   },
   "데일리메디 의대·전공의": {
    "type": "html_list",
-   "last_run": "2026-12-09 04:32",
+   "last_run": "2026-12-09 15:49",
    "status": "정상",
    "error": "",
    "count": 21,
    "read": 58,
-   "last_ok": "2026-12-09 04:32"
+   "last_ok": "2026-12-09 15:49"
   },
   "청년의사": {
    "type": "rss",
-   "last_run": "2026-12-09 04:32",
+   "last_run": "2026-12-09 15:49",
    "status": "정상",
    "error": "",
-   "count": 12,
+   "count": 6,
    "read": 50,
-   "last_ok": "2026-12-09 04:32"
+   "last_ok": "2026-12-09 15:49"
   }
  },
  "schema": 2,
- "generated": "2026-12-09 04:32"
+ "generated": "2026-12-09 15:49"
 }
