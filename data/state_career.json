@@ -3633,46 +3633,73 @@
    ],
    "last_seen": "2026-12-11",
    "news": true
+  },
+  "e75a537a42f76256": {
+   "id": "e75a537a42f76256",
+   "title": "고대의료원 의료사회사업 수련 20년…미래 역할 모색",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045395",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-11",
+   "first_seen": "2026-12-11",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-11",
+   "news": true
   }
  },
  "sources": {
   "한국의과대학·의학전문대학원협회": {
    "type": "html_list",
-   "last_run": "2026-12-11 09:11",
+   "last_run": "2026-12-11 20:37",
    "status": "정상",
    "error": "",
    "count": 1,
    "read": 8,
-   "last_ok": "2026-12-11 09:11"
+   "last_ok": "2026-12-11 20:37"
   },
   "한국의학교육학회 공지": {
    "type": "html_list",
-   "last_run": "2026-12-11 09:11",
+   "last_run": "2026-12-11 20:37",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 10,
-   "last_ok": "2026-12-11 09:11"
+   "last_ok": "2026-12-11 20:37"
   },
   "데일리메디 의대·전공의": {
    "type": "html_list",
-   "last_run": "2026-12-11 09:11",
+   "last_run": "2026-12-11 20:37",
    "status": "정상",
    "error": "",
    "count": 21,
    "read": 58,
-   "last_ok": "2026-12-11 09:11"
+   "last_ok": "2026-12-11 20:37"
   },
   "청년의사": {
    "type": "rss",
-   "last_run": "2026-12-11 09:11",
+   "last_run": "2026-12-11 20:37",
    "status": "정상",
    "error": "",
-   "count": 6,
+   "count": 5,
    "read": 50,
-   "last_ok": "2026-12-11 09:11"
+   "last_ok": "2026-12-11 20:37"
   }
  },
  "schema": 2,
- "generated": "2026-12-11 09:11"
+ "generated": "2026-12-11 20:37"
 }
