@@ -3768,46 +3768,73 @@
    ],
    "last_seen": "2026-12-16",
    "news": true
+  },
+  "2cf9054fc2bd4aca": {
+   "id": "2cf9054fc2bd4aca",
+   "title": "간호사보다 낮은 전공의 통상시급…지방은 더 열악",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045494",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-16",
+   "first_seen": "2026-12-16",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-16",
+   "news": true
   }
  },
  "sources": {
   "한국의과대학·의학전문대학원협회": {
    "type": "html_list",
-   "last_run": "2026-12-16 01:05",
+   "last_run": "2026-12-16 11:57",
    "status": "정상",
    "error": "",
    "count": 1,
    "read": 8,
-   "last_ok": "2026-12-16 01:05"
+   "last_ok": "2026-12-16 11:57"
   },
   "한국의학교육학회 공지": {
    "type": "html_list",
-   "last_run": "2026-12-16 01:05",
+   "last_run": "2026-12-16 11:57",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 10,
-   "last_ok": "2026-12-16 01:05"
+   "last_ok": "2026-12-16 11:57"
   },
   "데일리메디 의대·전공의": {
    "type": "html_list",
-   "last_run": "2026-12-16 01:05",
+   "last_run": "2026-12-16 11:57",
    "status": "정상",
    "error": "",
    "count": 19,
    "read": 58,
-   "last_ok": "2026-12-16 01:05"
+   "last_ok": "2026-12-16 11:57"
   },
   "청년의사": {
    "type": "rss",
-   "last_run": "2026-12-16 01:05",
-   "status": "새 공고 없음",
+   "last_run": "2026-12-16 11:57",
+   "status": "정상",
    "error": "",
-   "count": 0,
+   "count": 1,
    "read": 50,
-   "last_ok": "2026-12-16 01:05"
+   "last_ok": "2026-12-16 11:57"
   }
  },
  "schema": 2,
- "generated": "2026-12-16 01:05"
+ "generated": "2026-12-16 11:57"
 }
