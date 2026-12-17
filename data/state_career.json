@@ -3847,46 +3847,73 @@
    "tags": [],
    "last_seen": "2026-12-17",
    "news": true
+  },
+  "f0edb3fe560f829b": {
+   "id": "f0edb3fe560f829b",
+   "title": "프로포폴 '월 3회·연 12회'로…ADHD약은 전문의 진단 확인",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045535",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-17",
+   "first_seen": "2026-12-17",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-17",
+   "news": true
   }
  },
  "sources": {
   "한국의과대학·의학전문대학원협회": {
    "type": "html_list",
-   "last_run": "2026-12-17 02:58",
+   "last_run": "2026-12-17 11:32",
    "status": "정상",
    "error": "",
    "count": 1,
    "read": 8,
-   "last_ok": "2026-12-17 02:58"
+   "last_ok": "2026-12-17 11:32"
   },
   "한국의학교육학회 공지": {
    "type": "html_list",
-   "last_run": "2026-12-17 02:58",
+   "last_run": "2026-12-17 11:32",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 10,
-   "last_ok": "2026-12-17 02:58"
+   "last_ok": "2026-12-17 11:32"
   },
   "데일리메디 의대·전공의": {
    "type": "html_list",
-   "last_run": "2026-12-17 02:58",
+   "last_run": "2026-12-17 11:32",
    "status": "정상",
    "error": "",
    "count": 18,
    "read": 58,
-   "last_ok": "2026-12-17 02:58"
+   "last_ok": "2026-12-17 11:32"
   },
   "청년의사": {
    "type": "rss",
-   "last_run": "2026-12-17 02:58",
+   "last_run": "2026-12-17 11:32",
    "status": "정상",
    "error": "",
-   "count": 2,
+   "count": 3,
    "read": 50,
-   "last_ok": "2026-12-17 02:58"
+   "last_ok": "2026-12-17 11:32"
   }
  },
  "schema": 2,
- "generated": "2026-12-17 02:58"
+ "generated": "2026-12-17 11:32"
 }
