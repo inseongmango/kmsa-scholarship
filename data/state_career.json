@@ -4008,46 +4008,100 @@
    ],
    "last_seen": "2026-12-21",
    "news": true
+  },
+  "7d98a3f0bea6e246": {
+   "id": "7d98a3f0bea6e246",
+   "title": "고대의료원 수련교육 새 패러다임 주목",
+   "url": "https://dailymedi.com/news/news_view.php?ca_id=2204&wr_id=943932",
+   "source": "데일리메디 의대·전공의",
+   "source_type": "html_list",
+   "posted": "",
+   "first_seen": "2026-12-22",
+   "org": "데일리메디 의대·전공의",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-22",
+   "news": true
+  },
+  "3c33578d078e30df": {
+   "id": "3c33578d078e30df",
+   "title": "필수의료 배상보험 전문의 가입률 90% 돌파…\"자발적 가입 유도 우선\"",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045666",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-22",
+   "first_seen": "2026-12-22",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-22",
+   "news": true
   }
  },
  "sources": {
   "한국의과대학·의학전문대학원협회": {
    "type": "html_list",
-   "last_run": "2026-12-22 01:53",
+   "last_run": "2026-12-22 12:22",
    "status": "정상",
    "error": "",
    "count": 1,
    "read": 8,
-   "last_ok": "2026-12-22 01:53"
+   "last_ok": "2026-12-22 12:22"
   },
   "한국의학교육학회 공지": {
    "type": "html_list",
-   "last_run": "2026-12-22 01:53",
+   "last_run": "2026-12-22 12:22",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 10,
-   "last_ok": "2026-12-22 01:53"
+   "last_ok": "2026-12-22 12:22"
   },
   "데일리메디 의대·전공의": {
    "type": "html_list",
-   "last_run": "2026-12-22 01:53",
+   "last_run": "2026-12-22 12:22",
    "status": "정상",
    "error": "",
    "count": 16,
    "read": 58,
-   "last_ok": "2026-12-22 01:53"
+   "last_ok": "2026-12-22 12:22"
   },
   "청년의사": {
    "type": "rss",
-   "last_run": "2026-12-22 01:53",
+   "last_run": "2026-12-22 12:22",
    "status": "정상",
    "error": "",
-   "count": 2,
+   "count": 1,
    "read": 50,
-   "last_ok": "2026-12-22 01:53"
+   "last_ok": "2026-12-22 12:22"
   }
  },
  "schema": 2,
- "generated": "2026-12-22 01:53"
+ "generated": "2026-12-22 12:22"
 }
