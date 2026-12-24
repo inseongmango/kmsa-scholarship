@@ -4249,46 +4249,73 @@
    ],
    "last_seen": "2026-12-24",
    "news": true
+  },
+  "9d0b145afac5376d": {
+   "id": "9d0b145afac5376d",
+   "title": "상급종합병원 탈락도 신규 지정도 걱정인 전공의들…“수련 질 저하”",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045845",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-24",
+   "first_seen": "2026-12-24",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-24",
+   "news": true
   }
  },
  "sources": {
   "한국의과대학·의학전문대학원협회": {
    "type": "html_list",
-   "last_run": "2026-12-24 11:43",
+   "last_run": "2026-12-24 23:51",
    "status": "정상",
    "error": "",
    "count": 1,
    "read": 8,
-   "last_ok": "2026-12-24 11:43"
+   "last_ok": "2026-12-24 23:51"
   },
   "한국의학교육학회 공지": {
    "type": "html_list",
-   "last_run": "2026-12-24 11:43",
+   "last_run": "2026-12-24 23:51",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 10,
-   "last_ok": "2026-12-24 11:43"
+   "last_ok": "2026-12-24 23:51"
   },
   "데일리메디 의대·전공의": {
    "type": "html_list",
-   "last_run": "2026-12-24 11:43",
+   "last_run": "2026-12-24 23:51",
    "status": "정상",
    "error": "",
    "count": 15,
    "read": 58,
-   "last_ok": "2026-12-24 11:43"
+   "last_ok": "2026-12-24 23:51"
   },
   "청년의사": {
    "type": "rss",
-   "last_run": "2026-12-24 11:43",
+   "last_run": "2026-12-24 23:51",
    "status": "정상",
    "error": "",
-   "count": 5,
+   "count": 2,
    "read": 50,
-   "last_ok": "2026-12-24 11:43"
+   "last_ok": "2026-12-24 23:51"
   }
  },
  "schema": 2,
- "generated": "2026-12-24 11:43"
+ "generated": "2026-12-24 23:51"
 }
