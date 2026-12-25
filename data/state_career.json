@@ -53,7 +53,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "62093f73df56fa83": {
@@ -80,7 +80,7 @@
    "tags": [
     "국시"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "9366c3e780c936aa": {
@@ -623,7 +623,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "d1fb1b0754f517a7": {
@@ -733,7 +733,7 @@
     "수련·전공의",
     "진로·전공"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "c281f9d677322b75": {
@@ -2894,7 +2894,7 @@
     "수련·전공의",
     "진로·전공"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "58286cfab2019b74": {
@@ -2948,7 +2948,7 @@
    "tags": [
     "진로·전공"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "05a6de34febc827d": {
@@ -2976,7 +2976,7 @@
     "수련·전공의",
     "의학교육 제도"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "db072ee2196be3de": {
@@ -3193,7 +3193,7 @@
     "수련·전공의",
     "진로·전공"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": false
   },
   "21f0ee7346029477": {
@@ -3410,7 +3410,7 @@
     "수련·전공의",
     "의학교육 제도"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "f8a9273f4f2c0852": {
@@ -3603,7 +3603,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "4d912e9d3ea182b0": {
@@ -3766,7 +3766,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "2cf9054fc2bd4aca": {
@@ -3820,7 +3820,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "15136df3492b5c8d": {
@@ -3927,7 +3927,7 @@
     "국시",
     "수련·전공의"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "a34df3ce92812079": {
@@ -4033,7 +4033,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "3c33578d078e30df": {
@@ -4166,7 +4166,7 @@
    "event_start": "",
    "event_end": "",
    "tags": [],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "38df1c672883b565": {
@@ -4193,7 +4193,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "29307061419bd13d": {
@@ -4220,7 +4220,7 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
    "news": true
   },
   "dea7fbe2f40aa318": {
@@ -4274,48 +4274,75 @@
    "tags": [
     "수련·전공의"
    ],
-   "last_seen": "2026-12-24",
+   "last_seen": "2026-12-25",
+   "news": true
+  },
+  "759de19a3c17276d": {
+   "id": "759de19a3c17276d",
+   "title": "“전공의 수련을 상급종합병원 정책 중심에 둬야”",
+   "url": "https://dailymedi.com/news/news_view.php?ca_id=2204&wr_id=944065",
+   "source": "데일리메디 의대·전공의",
+   "source_type": "html_list",
+   "posted": "",
+   "first_seen": "2026-12-25",
+   "org": "데일리메디 의대·전공의",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-25",
    "news": true
   }
  },
  "sources": {
   "한국의과대학·의학전문대학원협회": {
    "type": "html_list",
-   "last_run": "2026-12-24 23:51",
+   "last_run": "2026-12-25 11:39",
    "status": "정상",
    "error": "",
    "count": 1,
    "read": 8,
-   "last_ok": "2026-12-24 23:51"
+   "last_ok": "2026-12-25 11:39"
   },
   "한국의학교육학회 공지": {
    "type": "html_list",
-   "last_run": "2026-12-24 23:51",
+   "last_run": "2026-12-25 11:39",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 10,
-   "last_ok": "2026-12-24 23:51"
+   "last_ok": "2026-12-25 11:39"
   },
   "데일리메디 의대·전공의": {
    "type": "html_list",
-   "last_run": "2026-12-24 23:51",
+   "last_run": "2026-12-25 11:39",
    "status": "정상",
    "error": "",
-   "count": 15,
+   "count": 16,
    "read": 58,
-   "last_ok": "2026-12-24 23:51"
+   "last_ok": "2026-12-25 11:39"
   },
   "청년의사": {
    "type": "rss",
-   "last_run": "2026-12-24 23:51",
+   "last_run": "2026-12-25 11:39",
    "status": "정상",
    "error": "",
    "count": 2,
    "read": 50,
-   "last_ok": "2026-12-24 23:51"
+   "last_ok": "2026-12-25 11:39"
   }
  },
  "schema": 2,
- "generated": "2026-12-24 23:51"
+ "generated": "2026-12-25 11:39"
 }
