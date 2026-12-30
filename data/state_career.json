@@ -4330,46 +4330,73 @@
    ],
    "last_seen": "2026-12-29",
    "news": true
+  },
+  "532c6b0787a20da6": {
+   "id": "532c6b0787a20da6",
+   "title": "중환자실 전담전문의 없는 병원 56%…비수도권은 3곳 중 2곳",
+   "url": "https://www.docdocdoc.co.kr/news/articleView.html?idxno=3045924",
+   "source": "청년의사",
+   "source_type": "rss",
+   "posted": "2026-12-30",
+   "first_seen": "2026-12-30",
+   "org": "청년의사",
+   "apply_start": "",
+   "apply_end": "",
+   "target": "",
+   "amount": "",
+   "med": false,
+   "scope": "",
+   "region": false,
+   "special": false,
+   "detail_done": true,
+   "llm_done": false,
+   "event_start": "",
+   "event_end": "",
+   "tags": [
+    "수련·전공의"
+   ],
+   "last_seen": "2026-12-30",
+   "news": true
   }
  },
  "sources": {
   "한국의과대학·의학전문대학원협회": {
    "type": "html_list",
-   "last_run": "2026-12-30 00:47",
+   "last_run": "2026-12-30 11:47",
    "status": "정상",
    "error": "",
    "count": 1,
    "read": 7,
-   "last_ok": "2026-12-30 00:47"
+   "last_ok": "2026-12-30 11:47"
   },
   "한국의학교육학회 공지": {
    "type": "html_list",
-   "last_run": "2026-12-30 00:47",
+   "last_run": "2026-12-30 11:47",
    "status": "새 공고 없음",
    "error": "",
    "count": 0,
    "read": 10,
-   "last_ok": "2026-12-30 00:47"
+   "last_ok": "2026-12-30 11:47"
   },
   "데일리메디 의대·전공의": {
    "type": "html_list",
-   "last_run": "2026-12-30 00:47",
+   "last_run": "2026-12-30 11:47",
    "status": "정상",
    "error": "",
-   "count": 14,
+   "count": 13,
    "read": 58,
-   "last_ok": "2026-12-30 00:47"
+   "last_ok": "2026-12-30 11:47"
   },
   "청년의사": {
    "type": "rss",
-   "last_run": "2026-12-30 00:47",
-   "status": "새 공고 없음",
+   "last_run": "2026-12-30 11:47",
+   "status": "정상",
    "error": "",
-   "count": 0,
+   "count": 1,
    "read": 50,
-   "last_ok": "2026-12-30 00:47"
+   "last_ok": "2026-12-30 11:47"
   }
  },
  "schema": 2,
- "generated": "2026-12-30 00:47"
+ "generated": "2026-12-30 11:47"
 }
